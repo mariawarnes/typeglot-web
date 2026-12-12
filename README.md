@@ -25,7 +25,7 @@ python3 -m http.server 8000
 
 Settings → Pages → Build and deployment → Deploy from a branch, then pick the branch and `/ (root)`. The empty `.nojekyll` file tells Pages to serve the files as they are.
 
-The page's canonical URL, social tags, sitemap and structured data all use `https://typeglot.app/`. Once you own that domain, add it under Settings → Pages → Custom domain (GitHub creates the `CNAME` file) and point its DNS at GitHub Pages. If you use a different domain, search the repo for `typeglot.app` and replace it.
+The page's canonical URL, social tags, sitemap and structured data all use `https://typeglot.app/`. The `CNAME` file for that domain is already in the repo, so point the domain's DNS at GitHub Pages before turning Pages on; otherwise the github.io address redirects to a domain that doesn't resolve yet. If you use a different domain, search the repo for `typeglot.app` and replace it.
 
 ## Content rules
 
