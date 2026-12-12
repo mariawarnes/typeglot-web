@@ -1,6 +1,6 @@
 # Typeglot website
 
-The promotional site for Typeglot (formerly Language Keyboard), a language learning keyboard for Android: you type in the language you're learning and your messages arrive translated into your own.
+The promotional site for Typeglot (formerly Language Keyboard), a translator keyboard for Android that turns everyday chats into practice: you type in the language you're learning and your messages arrive translated into your own.
 
 It is one static page with no build step:
 
