@@ -4,8 +4,11 @@ The promotional site for Typeglot (formerly Language Keyboard), a translator key
 
 It is one static page with no build step:
 
-- `index.html`: the whole site (HTML, CSS and a small script for the keyboard picker and language list)
+- `index.html`: the whole landing page (HTML, CSS and a small script for the cycling languages, keyboard picker, demo video, pause control, sticky mobile bar and copy-link button)
+- `privacy.html`: how the app handles data, served at `/privacy`
+- `media/`: the demo video (the demo part of the promo, without the title and end cards) as MP4 and WebM, plus its poster frame
 - `robots.txt` and `sitemap.xml`: for search engines, pointing at https://typeglot.app/
+- `img/og-image.jpg`: the 1200×630 image used when the link is shared; `img/qr-download.svg`: QR code to typeglot.app/#download, shown on desktop
 - `img/`: the app's screenshots, resized to WebP, plus the app icon at 192 and 512 px and a favicon
 
 ## Run it locally
@@ -29,3 +32,10 @@ The copy follows the promo brief. In short, the site offers a free trial without
 ## Updating screenshots
 
 Screenshots come from the app's `PromoScreenshotTest`. Each build publishes them as `promo-screenshots.zip` on the latest release. Phone shots are resized to 720 px wide and keyboards to 800 px wide, saved as WebP.
+
+## Still to do outside the code
+
+- **Search Console:** verify typeglot.app by DNS in Google Search Console (and Bing Webmaster Tools), then submit `https://typeglot.app/sitemap.xml`.
+- **Website analytics:** none is installed. If you want visit and download counts without cookies, sign up for a cookieless tool such as Plausible and add its script with outbound-link tracking, so clicks on the APK link are counted. Then add a line to the footer and `privacy.html` naming the tool. Keep the app itself free of analytics so its claim stays true.
+- **Prices and trial terms:** the page shows $29.99/year, $4.99/month and $49.99 lifetime with a 7-day free trial. Check these, how payment and cancelling work, and the FAQ answer "What happens after the 7 days?" before launch.
+- **Release checksums:** once each release publishes a SHA-256 checksum, link to it next to the download button.

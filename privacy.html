@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Typeglot privacy: how your data is handled</title>
+<meta name="claude:search" content="How the Typeglot translator keyboard handles data: what stays on the phone, what is downloaded, what goes online only if you turn it on, and how to check it yourself. A plain, single-column page with a three-row data map.">
+<meta name="description" content="What Typeglot keeps on your phone, what it downloads, and the one optional feature that sends text online. With a test you can run yourself.">
+<link rel="canonical" href="https://typeglot.app/privacy">
+<meta name="theme-color" content="#1a73e8">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,600;8..144,800&display=optional" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1115);--ink:light-dark(#15181d,#e6e8ec);--muted:light-dark(#555c66,#a0a7b2);--line:light-dark(#e1e4ea,#2a2e36);--soft:light-dark(#f1f5fd,#161a21);--blue:light-dark(#1967d2,#8ab4f8);--hero:light-dark(#1a73e8,#0d2a52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Roboto Flex",Roboto,system-ui,sans-serif}
+a{color:var(--blue)}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+nav{background:var(--hero);padding:0 max(5vw,16px)}
+nav a{display:inline-flex;align-items:center;gap:10px;min-height:64px;color:#fff;text-decoration:none;font-weight:800;font-size:19px}
+nav a:focus-visible{outline-color:#fff}
+nav img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+main{max-width:760px;margin:0 auto;padding:48px max(5vw,16px) 80px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px}
+h2{font-size:24px;line-height:1.2;margin:40px 0 10px}
+p,li{max-width:66ch}
+.lede{font-size:19px;color:var(--muted)}
+.map{display:grid;gap:12px;margin:24px 0;padding:0;list-style:none}
+.map li{border:1px solid var(--line);border-radius:18px;padding:18px 20px;max-width:none}
+.map b{display:block;font-size:18px;margin-bottom:4px}
+.map .on{border-left:6px solid #188038}.map .dl{border-left:6px solid var(--blue)}.map .opt{border-left:6px solid #e37400}
+.test{background:var(--soft);border-radius:18px;padding:18px 22px}
+footer{color:var(--muted);font-size:15px;border-top:1px solid var(--line);margin-top:48px;padding-top:20px}
+</style>
+</head>
+<body>
+<nav><a href="./"><img src="img/icon-192.png" alt="" width="34" height="34">Typeglot</a></nav>
+<main>
+  <h1>How Typeglot handles your data</h1>
+  <p class="lede">Typeglot translates on your phone. Here is everything it does with your typing and when it goes online.</p>
+
+  <h2>Where things happen</h2>
+  <ul class="map">
+    <li class="on"><b>Stays on your phone</b>What you type, the translation, spelling and accent checks, suggestions and your settings. Translation uses Google ML Kit's on-device translation.</li>
+    <li class="dl"><b>Downloaded once, when you choose a language</b>The language pack for your pair (about 30 MB) and word lists. Downloading them doesn't send what you type.</li>
+    <li class="opt"><b>Sent online only if you turn it on</b>The online grammar check is off by default. If you switch it on, your practice text (not the translation) is sent to LanguageTool to be checked.</li>
+  </ul>
+
+  <h2>What the app doesn't have</h2>
+  <ul>
+    <li>No account or sign-up.</li>
+    <li>No ads.</li>
+    <li>No analytics in the app.</li>
+  </ul>
+  <p>Password, email-address and number fields are never translated.</p>
+
+  <h2>Why Android shows a warning</h2>
+  <p>When you turn on any keyboard that isn't built in, Android warns that it could collect what you type. That's true of every keyboard, because keyboards see your typing. Typeglot uses what you type only to show and translate it on your phone, apart from the optional grammar check above.</p>
+
+  <h2>Check it yourself</h2>
+  <div class="test">
+    <ol>
+      <li>Download the language pack for your pair.</li>
+      <li>Turn on airplane mode.</li>
+      <li>Type in any app. Translation and spelling checks keep working.</li>
+    </ol>
+  </div>
+  <p>The app's code is public on <a href="https://github.com/mariawarnes/language-keyboard">GitHub</a>, so anyone can read what it does.</p>
+
+  <h2>This website</h2>
+  <p>typeglot.app is a static site hosted on GitHub Pages. It sets no cookies and has no sign-up. It can't see anything you type in the app.</p>
+
+  <footer><a href="./">Back to Typeglot</a></footer>
+</main>
+</body>
+</html>
