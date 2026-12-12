@@ -41,9 +41,9 @@ Screenshots come from the app's `PromoScreenshotTest`. Each build publishes them
 - **Waitlist (do this before the waitlist goes live):** create a free Buttondown account with the username `typeglot` (buttondown.com). Then:
   - Turn on double opt-in and turn off open and click tracking.
   - Set Settings → Subscribing → Redirects → After confirming to `https://typeglot.app/confirmed`.
-  - Make two tags, `android` and `iphone`. The form on the site sends one of them with each sign-up.
+  - The form records each person's phone without tags, which are a paid add-on. It sends `android` or `iphone` as the UTM campaign and as a `phone` metadata field. Check which one shows on a subscriber's page in Buttondown, and filter or export by it.
   - If you pick a different username, change `embed-subscribe/typeglot` in `index.html`. Until the account exists, sign-ups go nowhere.
-  - When Google Play testing opens, export the `android` emails and paste them into the closed test's tester list in Play Console.
+  - When Google Play testing opens, export the subscribers whose UTM campaign (or `phone` metadata) is `android` and paste them into the closed test's tester list in Play Console.
 
 - **Search Console:** verify typeglot.app by DNS in Google Search Console (and Bing Webmaster Tools), then submit `https://typeglot.app/sitemap.xml`.
 - **Website analytics:** none is installed. If you want visit and download counts without cookies, sign up for a cookieless tool such as Plausible and add its script with outbound-link tracking, so waitlist sign-ups and clicks are counted. Then add a line to the footer and `privacy.html` naming the tool. Keep the app itself free of analytics so its claim stays true.

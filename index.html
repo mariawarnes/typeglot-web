@@ -334,8 +334,8 @@ footer p{max-width:none}
     <form class="wl" id="wl" action="https://buttondown.com/api/emails/embed-subscribe/typeglot" method="post">
       <fieldset class="hide">
         <legend>Which phone do you use?</legend>
-        <label class="opt"><input type="radio" name="tag" value="android" checked><span>Android</span></label>
-        <label class="opt"><input type="radio" name="tag" value="iphone"><span>iPhone</span></label>
+        <label class="opt"><input type="radio" name="utm_campaign" value="android" checked><span>Android</span></label>
+        <label class="opt"><input type="radio" name="utm_campaign" value="iphone"><span>iPhone</span></label>
       </fieldset>
       <label class="em hide" for="wl-email">Email address</label>
       <div class="row hide">
@@ -343,6 +343,9 @@ footer p{max-width:none}
         <button class="btn white" type="submit">Join the waitlist</button>
       </div>
       <input type="hidden" name="embed" value="1">
+      <input type="hidden" name="utm_source" value="typeglot.app">
+      <input type="hidden" name="utm_medium" value="waitlist">
+      <input type="hidden" name="metadata__phone" id="wl-phone" value="android">
       <p class="hint hide" id="wl-hint" data-android="Android: you can also help test it on Google Play before launch. Use the email of your Google account." data-iphone="iPhone: there's no iPhone version yet. We'll only email you if one is made.">Android: you can also help test it on Google Play before launch. Use the email of your Google account.</p>
       <p class="fine hide" id="wl-fine">We send one email to confirm, then only testing and launch news. Unsubscribe from any email. <a href="/privacy#waitlist">How we handle your email</a></p>
       <p class="done" id="wl-done" role="status" tabindex="-1"></p>
@@ -482,8 +485,9 @@ new IntersectionObserver(([e])=>{atDl=e.isIntersecting;upd()}).observe(dl);
 
 /* waitlist: buttons pick the phone, the form signs up without leaving the page */
 const wl=document.getElementById("wl"),em=document.getElementById("wl-email"),hint=document.getElementById("wl-hint"),done=document.getElementById("wl-done");
-const choose=v=>{const r=wl.querySelector(`input[name=tag][value=${v}]`);if(r)r.checked=true;hint.textContent=hint.dataset[v]};
-wl.addEventListener("change",e=>{if(e.target.name==="tag")choose(e.target.value)});
+const phone=document.getElementById("wl-phone");
+const choose=v=>{const r=wl.querySelector(`input[name=utm_campaign][value=${v}]`);if(r)r.checked=true;phone.value=v;hint.textContent=hint.dataset[v]};
+wl.addEventListener("change",e=>{if(e.target.name==="utm_campaign")choose(e.target.value)});
 document.querySelectorAll("a[data-p]").forEach(a=>a.addEventListener("click",()=>{choose(a.dataset.p);setTimeout(()=>em.focus({preventScroll:true}),400)}));
 wl.addEventListener("submit",async e=>{
   e.preventDefault();
