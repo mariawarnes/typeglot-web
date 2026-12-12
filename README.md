@@ -8,6 +8,7 @@ It is one static page with no build step:
 - `privacy.html`: how the app handles data, served at `/privacy`
 - `media/`: the demo video (the demo part of the 9:16 promo, without the title and end cards) as MP4 and WebM at 720×1280, plus its poster frame
 - `CNAME`: tells GitHub Pages to serve the site at typeglot.app
+- `confirmed.html`: where people land after confirming their waitlist email (not indexed)
 - `404.html`: the not-found page
 - `robots.txt` and `sitemap.xml`: for search engines, pointing at https://typeglot.app/
 - `img/og-image.jpg`: the 1200×630 image used when the link is shared
@@ -39,6 +40,7 @@ Screenshots come from the app's `PromoScreenshotTest`. Each build publishes them
 
 - **Waitlist (do this before the waitlist goes live):** create a free Buttondown account with the username `typeglot` (buttondown.com). Then:
   - Turn on double opt-in and turn off open and click tracking.
+  - Set Settings → Subscribing → Redirects → After confirming to `https://typeglot.app/confirmed`.
   - Make two tags, `android` and `iphone`. The form on the site sends one of them with each sign-up.
   - If you pick a different username, change `embed-subscribe/typeglot` in `index.html`. Until the account exists, sign-ups go nowhere.
   - When Google Play testing opens, export the `android` emails and paste them into the closed test's tester list in Play Console.
