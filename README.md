@@ -43,6 +43,7 @@ Screenshots come from the app's `PromoScreenshotTest`. Each build publishes them
   - Set Settings → Subscribing → Redirects → After confirming to `https://typeglot.app/confirmed`.
   - The form records each person's phone without tags, which are a paid add-on. It sends `android` or `iphone` as the UTM campaign and as a `phone` metadata field. Check which one shows on a subscriber's page in Buttondown, and filter or export by it.
   - If you pick a different username, change `embed-subscribe/typeglot` in `index.html`. Until the account exists, sign-ups go nowhere.
+  - The site promises Android testers use the app free while they test. In Play Console → Settings → License testing, add every tester's email. Otherwise the 7-day trial ends partway through the 14-day test and they're charged for real.
   - When Google Play testing opens, export the subscribers whose UTM campaign (or `phone` metadata) is `android` and paste them into the closed test's tester list in Play Console.
 
 - **Search Console:** verify typeglot.app by DNS in Google Search Console (and Bing Webmaster Tools), then submit `https://typeglot.app/sitemap.xml`.
