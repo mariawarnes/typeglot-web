@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Language Keyboard</title>
+<meta name="claude:search" content="The website for Language Keyboard, a free Android keyboard for practising a language while you chat: you type in the language you're learning and your messages arrive translated into your own. A bright blue app landing page with phone screenshots, a three-step explainer, a language keyboard picker, privacy notes, install steps and an FAQ.">
+<meta name="description" content="An Android keyboard that lets you write in the language you're learning, while your messages arrive translated into your own. On-device, private, free.">
+<meta name="theme-color" content="#1a73e8">
+<meta property="og:title" content="Language Keyboard: practise your new language every time you type">
+<meta property="og:description" content="An Android keyboard that lets you write in the language you're learning, while your messages arrive translated into your own. On-device, private, free.">
+<meta property="og:image" content="img/icon-512.png">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,600;8..144,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#15181d,#e6e8ec);--muted:light-dark(#5a616b,#a0a7b2);
+  --line:light-dark(#e1e4ea,#2a2e36);--soft:light-dark(#f1f5fd,#161a21);--card:light-dark(#ffffff,#1b2028);
+  --blue:light-dark(#1a73e8,#8ab4f8);--hero:light-dark(#1a73e8,#0d2a52);--on-hero:#ffffff;
+  --red:light-dark(#d93025,#f28b82);--key:light-dark(#e8eaed,#202124)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Roboto Flex",Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue)}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800}
+h1{font-size:clamp(36px,5.4vw,58px);letter-spacing:-.025em}
+h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.02em;margin-bottom:16px}
+h3{font-size:19px;line-height:1.25;margin-bottom:6px}
+p{margin:0 0 14px;max-width:62ch}
+code{font-size:.92em;overflow-wrap:anywhere}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.soft{background:var(--soft)}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;font-size:17px}
+.btn:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn.pri{background:var(--blue);color:light-dark(#fff,#0f1115)}
+.btn.ghost{border:2px solid currentColor;color:var(--blue)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--hero);color:var(--on-hero);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;color:inherit;text-decoration:none;font-weight:800;font-size:19px;margin-right:auto}
+.brand img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+nav .links{display:flex;gap:22px}
+nav .links a{color:inherit;text-decoration:none;opacity:.9;font-weight:600;font-size:16px}
+nav .links a:hover{opacity:1;text-decoration:underline}
+nav .dl{background:#fff;color:#1a73e8;min-height:40px;padding:0 18px;font-size:15px}
+@media(max-width:820px){nav .links{display:none}}
+@media(max-width:380px){.brand{font-size:17px}nav .dl{padding:0 14px}}
+
+/* hero */
+.hero{background:var(--hero);color:var(--on-hero);padding-top:clamp(24px,4vw,56px);padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;gap:40px;align-items:end}
+.hero .copy{padding-bottom:clamp(36px,6vw,96px);align-self:center}
+.hero .lede{color:rgba(255,255,255,.9);margin-top:20px}
+.hero .btn.pri{background:#fff;color:#1a73e8}
+.hero .btn.ghost{color:#fff}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
+.facts li{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:15px}
+.stage{position:relative;height:clamp(420px,52vw,620px);display:flex;justify-content:center}
+.stage .phone{position:absolute;bottom:-90px;width:clamp(220px,24vw,300px)}
+.stage .p1{z-index:2;left:50%;transform:translateX(-62%)}
+.stage .p2{z-index:1;left:50%;transform:translateX(-6%) translateY(-46px) rotate(4deg)}
+.say{position:absolute;z-index:3;background:#fff;color:#15181d;border-radius:18px;padding:10px 16px;font-weight:600;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.22);line-height:1.3}
+.say small{display:block;font-weight:400;color:#5a616b;font-size:13px}
+.say.a{left:0;top:34%}
+.say.b{right:0;top:44%}
+@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:560px){.stage{height:380px}.say{display:none}.stage .p2{display:none}.stage .p1{transform:translateX(-50%)}}
+
+/* phone frame */
+.phone{border-radius:40px;padding:9px;background:#15171b;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),inset 0 0 0 1.5px #3a3d44}
+.phone img{width:100%;border-radius:31px;aspect-ratio:1233/2673;object-fit:cover}
+.dk{display:none}
+:root[data-theme=dark] .dk{display:block}:root[data-theme=dark] .lt{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dk{display:block}:root:not([data-theme=light]) .lt{display:none}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin:36px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);color:light-dark(#fff,#0f1115);font-weight:800;margin-bottom:16px}
+.bar{display:grid;gap:8px;margin-top:16px;font-size:16px}
+.bar div{border-radius:14px;padding:10px 14px;background:var(--key)}
+.bar .out{background:light-dark(#d3e3fd,#1f3a63);text-decoration:underline}
+.bar span{font-size:13px;color:var(--muted);display:block}
+
+/* split sections */
+.split{display:grid;gap:clamp(32px,5vw,72px);align-items:center}
+.split .phone{max-width:320px;margin:0 auto}
+@media(min-width:900px){.split{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.split.flip .media{order:2}}
+.sq{text-decoration:underline wavy var(--red);text-decoration-thickness:2px;text-underline-offset:5px}
+.sqb{text-decoration:underline wavy var(--blue);text-decoration-thickness:2px;text-underline-offset:5px}
+.demo{font-size:clamp(24px,3vw,34px);font-weight:600;margin:20px 0}
+.tip{display:flex;gap:14px;align-items:center;background:var(--soft);border-radius:18px;padding:16px 18px;margin:0 0 20px;max-width:560px}
+.tip b{flex:none;display:grid;place-items:center;min-width:52px;height:44px;border-radius:999px;background:light-dark(#d3e3fd,#1f3a63);font-size:18px}
+ul.ticks{list-style:none;padding:0;margin:0}
+ul.ticks li{padding-left:30px;position:relative;margin-bottom:10px}
+ul.ticks li::before{content:"";position:absolute;left:4px;top:.5em;width:12px;height:7px;border-left:3px solid var(--blue);border-bottom:3px solid var(--blue);transform:rotate(-45deg)}
+
+/* modes */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px;margin-top:40px}
+.modes figure{margin:0;display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:24px;align-items:center}
+.modes .phone{border-radius:28px;padding:6px}.modes .phone img{border-radius:23px}
+.tag{display:inline-block;font-weight:800;font-size:14px;border-radius:999px;padding:3px 10px;background:var(--blue);color:light-dark(#fff,#0f1115);margin-bottom:10px}
+@media(max-width:420px){.modes figure{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:16px}}
+
+/* keyboards */
+.kbwrap{display:grid;gap:32px;align-items:start;margin-top:32px}
+@media(min-width:900px){.kbwrap{grid-template-columns:minmax(0,7fr) minmax(0,3fr)}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tabs button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0f1115);font-weight:600}
+.kbview{background:var(--key);border-radius:22px;padding:clamp(10px,2vw,20px)}
+.kbview img{width:100%;border-radius:14px;aspect-ratio:1233/828;object-fit:contain;background:#e8eaed}
+.kbcap{margin-top:14px;color:var(--muted);font-size:16px}
+.accent .phone{max-width:260px;margin:0 auto}
+.accent p{margin-top:16px;font-size:16px;color:var(--muted);text-align:center;margin-inline:auto}
+
+/* privacy */
+.priv{background:light-dark(#15181d,#05070a);color:#e6e8ec}
+.priv h2{color:#fff}
+.priv .lede{color:#b9c0ca}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:2px;margin-top:36px;border-radius:22px;overflow:hidden}
+.pgrid div{background:#20242b;padding:26px}
+.pgrid h3{color:#8ab4f8}
+.pgrid p{color:#c9ced6;font-size:16px;margin:0}
+.fine{margin-top:28px;border-left:4px solid #8ab4f8;padding:4px 0 4px 18px;color:#c9ced6;font-size:16px;max-width:80ch}
+.fine p{max-width:none}
+
+/* install */
+.install{display:grid;gap:40px}
+@media(min-width:900px){.install{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+ol.how{list-style:none;padding:0;margin:0;counter-reset:h}
+ol.how li{counter-increment:h;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+ol.how li::before{content:counter(h);font-size:32px;font-weight:800;color:var(--blue);line-height:1}
+.dlcard{background:var(--hero);color:#fff;border-radius:26px;padding:32px}
+.dlcard img{width:72px;height:72px;border-radius:18px;margin-bottom:18px}
+.dlcard h3{font-size:26px}
+.dlcard p{color:rgba(255,255,255,.88)}
+.dlcard .btn{background:#fff;color:#1a73e8;margin-top:8px}
+.dlcard small{display:block;margin-top:16px;color:rgba(255,255,255,.8);font-size:14px}
+
+/* faq */
+.faq>*{max-width:860px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:19px;padding:18px 40px 18px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:28px;font-weight:400;color:var(--blue)}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted)}
+
+/* languages */
+.langs{columns:5 150px;column-gap:24px;margin:28px 0 0;padding:0;list-style:none;font-size:16px}
+.langs li{padding:4px 0;break-inside:avoid}
+.big{font-size:clamp(64px,9vw,120px);font-weight:800;line-height:.9;color:var(--blue);letter-spacing:-.04em}
+.langhead{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end}
+.langhead p{margin:0;color:var(--muted)}
+
+/* footer */
+footer{background:var(--hero);color:rgba(255,255,255,.88);font-size:15px}
+footer a{color:#fff}
+footer .top{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.25);margin-bottom:24px}
+footer .brand{margin:0;font-size:22px;color:#fff}
+footer .top div{display:flex;flex-wrap:wrap;gap:12px}
+footer .btn{background:#fff;color:#1a73e8}
+footer .btn.ghost{background:none;color:#fff}
+footer p{max-width:none}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main"><div class="wrap">
+  <a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="34" height="34">Language Keyboard</a>
+  <div class="links"><a href="#how">How it works</a><a href="#mistakes">Mistakes</a><a href="#keyboards">Keyboards</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></div>
+  <a class="btn dl" href="#download">Download</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="copy">
+    <h1>Practise your new language every time you type.</h1>
+    <p class="lede">Language Keyboard is an Android keyboard that lets you write in the language you're learning, while your messages arrive translated into your own. On-device, private, free.</p>
+    <div class="ctas">
+      <a class="btn pri" href="#download">Download for Android</a>
+      <a class="btn ghost" href="#how">How it works</a>
+    </div>
+    <ul class="facts"><li>Free</li><li>For Android</li><li>59 languages</li><li>Translation on your phone</li><li>No account</li></ul>
+  </div>
+  <div class="stage" aria-hidden="false">
+    <div class="phone p1">
+      <img class="lt" src="img/01-practice-mode.webp" alt="Typing “¡Sí! Me encantaría ir” in Spanish while the message box shows the English translation “Yes! I would love to go”" width="720" height="1561">
+      <img class="dk" src="img/05-practice-mode-dark.webp" alt="Language Keyboard in dark mode, typing Spanish with an English translation" width="720" height="1561">
+    </div>
+    <div class="phone p2"><img src="img/02-mistake-explained.webp" alt="" width="720" height="1561" loading="lazy"></div>
+    <div class="say a" aria-hidden="true">¡Sí! Me encantaría ir<small>what you type</small></div>
+    <div class="say b" aria-hidden="true">Yes! I would love to go<small>what they read</small></div>
+  </div>
+</div></header>
+
+<main>
+<section class="band" id="how"><div class="wrap">
+  <h2>Type in Spanish. They read English.</h2>
+  <p class="lede">Every message you send becomes a little practice, without slowing the conversation down. It works in any app with a text box: chats, email, search.</p>
+  <ol class="steps">
+    <li><h3>Type in the language you're learning</h3><p>A bar above the keys shows what you wrote, with mistakes underlined like a word processor.</p>
+      <div class="bar"><div>¡Sí! Me encantaría ir<span>the bar above the keys</span></div></div></li>
+    <li><h3>They get your own language</h3><p>The app you're typing in receives the translation, updated live as you type.</p>
+      <div class="bar"><div class="out">Yes! I would love to go<span style="text-decoration:none">the message box</span></div></div></li>
+    <li><h3>Press ✓ and carry on</h3><p>The sentence is kept and you send as normal. Your friend reads English; you wrote Spanish.</p></li>
+  </ol>
+  <p style="margin-top:28px;color:var(--muted)">Works best once you can put simple sentences together (about A2 level) and up. It's practice for real conversations, not a first course.</p>
+</div></section>
+
+<section class="band soft" id="mistakes"><div class="wrap split">
+  <div class="media"><div class="phone"><img src="img/02-mistake-explained.webp" alt="Spanish mistakes underlined, with an explanation of why “la ciudad” is feminine and a one-tap fix" width="720" height="1561" loading="lazy"></div></div>
+  <div>
+    <h2>Mistakes, explained: not just what's wrong, but how to tell.</h2>
+    <p class="demo" lang="es">Este es <span class="sqb">el</span> <span class="sq">cuidad</span></p>
+    <div class="tip"><span>Use “la”, not “el”: “ciudad” is feminine: nouns ending in <i>-dad</i> are always feminine.</span><b lang="es">la</b></div>
+    <ul class="ticks">
+      <li>Red squiggles for spelling and missing accents, and they work offline.</li>
+      <li>In Spanish, Portuguese and Italian it catches gender mistakes (<i lang="es">el ciudad</i> → <i lang="es">la ciudad</i>) and explains the rule.</li>
+      <li>Tap the suggestion to fix it in one go.</li>
+      <li>An optional online grammar check finds more. It's off unless you turn it on.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="modes"><div class="wrap">
+  <h2>Two modes, one tap apart.</h2>
+  <p class="lede">Switch with the ES | EN toggle on the left of the bar, whenever you like.</p>
+  <div class="modes">
+    <figure><div class="phone"><img src="img/01-practice-mode.webp" alt="Practice mode: typing in Spanish while the message box shows the English translation" width="720" height="1561" loading="lazy"></div>
+      <figcaption><span class="tag">ES</span><h3>Practice mode</h3><p>Write in the language you're learning. The other person gets your own language, and you get the practice.</p></figcaption></figure>
+    <figure><div class="phone"><img src="img/03-direct-mode.webp" alt="Direct mode: typing in English with a live Spanish translation above the keys" width="720" height="1561" loading="lazy"></div>
+      <figcaption><span class="tag">EN</span><h3>Direct mode</h3><p>For busy moments: type in your own language and the bar shows the live translation in the one you're learning, so you still pick something up.</p></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band soft" id="keyboards"><div class="wrap">
+  <h2>A keyboard that feels native in every language.</h2>
+  <p class="lede">AZERTY for French, QWERTZ for German, ñ for Spanish, Cyrillic, Greek, Arabic, Hebrew, Hindi, Thai, Korean Hangul, a Japanese flick pad and Chinese pinyin. Local currency and quotation marks, too.</p>
+  <div class="kbwrap">
+    <div>
+      <div class="tabs" role="tablist" aria-label="Keyboard layouts" id="tabs"></div>
+      <div class="kbview" role="tabpanel" id="kbpanel" aria-labelledby="tab-es">
+        <img id="kbimg" src="img/keyboard-es.webp" alt="The Spanish keyboard layout in Language Keyboard" width="800" height="537">
+      </div>
+      <p class="kbcap" id="kbcap">Spanish, with ñ on the home row.</p>
+    </div>
+    <div class="accent">
+      <div class="phone"><img src="img/04-accents-long-press.webp" alt="Long-press accent menu on the Spanish keyboard, with á first" width="720" height="1561" loading="lazy"></div>
+      <p>Long-press for accents, in each language's own order.</p>
+    </div>
+  </div>
+  <ul class="ticks" style="margin-top:36px;columns:2 300px;column-gap:40px">
+    <li>Accent-tolerant suggestions: type <code>cancion</code>, get <code>canción</code></li>
+    <li>Autocorrect and swipe typing</li>
+    <li>Slide along the space bar to move the cursor</li>
+    <li>Each can be switched off, and it all comes in light and dark</li>
+  </ul>
+</div></section>
+
+<section class="band priv" id="privacy"><div class="wrap">
+  <h2>Private by design.</h2>
+  <p class="lede">Translation runs on your phone, so what you type isn't sent to a server to be translated.</p>
+  <div class="pgrid">
+    <div><h3>On your phone</h3><p>Translation uses Google ML Kit's on-device translation, not a cloud service.</p></div>
+    <div><h3>Works offline</h3><p>Once the language pack for your pair is downloaded (about 30 MB, once). Spelling and accent checks are offline too.</p></div>
+    <div><h3>No account</h3><p>Nothing to sign up for. No ads and no analytics.</p></div>
+    <div><h3>Free</h3><p>No subscription and nothing to unlock.</p></div>
+  </div>
+  <div class="fine">
+    <p><b>The small print.</b> The online grammar check is optional and off by default. If you turn it on, your practice text (not the translation) is sent to LanguageTool to be checked. Otherwise the app uses the internet only to download language packs and word lists.</p>
+    <p style="margin:0">Translations are machine translations: good for everyday chat, not perfect. You always see the translation in the text box before you send.</p>
+  </div>
+</div></section>
+
+<section class="band" id="download"><div class="wrap install">
+  <div class="dlcard">
+    <img src="img/icon-192.png" alt="Language Keyboard app icon" width="72" height="72">
+    <h3>Get Language Keyboard</h3>
+    <p>Free for Android. Install it straight from the download link below.</p>
+    <a class="btn" href="https://github.com/mariawarnes/language-keyboard/releases/download/latest/language-keyboard.apk">Download for Android</a>
+    <small>language-keyboard.apk, about 70 MB including the translation engine, plus about 30 MB for each language pack.</small>
+  </div>
+  <div>
+    <h2>Set up in a few minutes.</h2>
+    <ol class="how">
+      <li><div><h3>Download and open it on your phone</h3><p>Allow installs from your browser when Android asks. If Play Protect shows a warning, tap More details, then Install anyway.</p></div></li>
+      <li><div><h3>Turn the keyboard on</h3><p>Open Language Keyboard and follow the setup card: turn the keyboard on, then switch to it.</p></div></li>
+      <li><div><h3>Pick your languages</h3><p>Choose the language you're learning and your own, then download the pack. Wi-Fi recommended.</p></div></li>
+      <li><div><h3>Try it, then use it anywhere</h3><p>Have a go in the test box, then in any app. Updates keep your settings.</p></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band soft" id="faq"><div class="wrap faq">
+  <h2>Questions</h2>
+  <details open><summary>Is it free?</summary><p>Yes.</p></details>
+  <details><summary>Is it on the Play Store?</summary><p>Not yet. Install it from the download link; Android asks you to allow the install.</p></details>
+  <details><summary>Does it work offline?</summary><p>Yes, once the language pack for your pair is downloaded (about 30 MB, once). Spelling and accent checks are offline too; only the optional grammar check needs the internet.</p></details>
+  <details><summary>Android warned me about this keyboard. Can it read my messages?</summary><p>Android shows that warning for every keyboard that isn't built in, because a keyboard could collect what you type. Translation runs on your phone and there are no accounts or analytics. This one doesn't send your typing anywhere, except the practice text if you turn on the online grammar check.</p></details>
+  <details><summary>Which apps does it work in?</summary><p>Any app with a text box. Password, email-address and number fields are never translated; browser address bars only if you switch that on.</p></details>
+  <details><summary>How good are the translations?</summary><p>They come from Google's on-device models: good for everyday messages, not perfect. You see the translation in the text box before you send.</p></details>
+  <details><summary>Do I need to be fluent?</summary><p>No, but the basics help. It's for practice, not a first course.</p></details>
+  <details><summary>Which languages does the app itself come in?</summary><p>The app's own screens are in English, Spanish, French, German, Italian and Portuguese. You can practise any pair of the 59 languages below.</p></details>
+</div></section>
+
+<section class="band" id="languages"><div class="wrap">
+  <div class="langhead"><span class="big">59</span><div><h2 style="margin:0 0 6px">languages, in any pair.</h2><p>Any of them can be the language you're learning or your own.</p></div></div>
+  <ul class="langs" id="langs"></ul>
+  <p style="margin-top:24px;color:var(--muted);font-size:16px">Suggestions, autocorrect and swipe need a word list and aren't available in every language. The gender check covers Spanish, Portuguese and Italian.</p>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div class="top">
+    <a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="34" height="34">Language Keyboard</a>
+    <div><a class="btn" href="https://github.com/mariawarnes/language-keyboard/releases/download/latest/language-keyboard.apk">Download for Android</a><a class="btn ghost" href="https://github.com/mariawarnes/language-keyboard">Code on GitHub</a></div>
+  </div>
+  <p>Translation by Google ML Kit on-device translation. Word lists from FrequencyWords by Hermit Dave (OpenSubtitles, CC BY-SA 4.0). Japanese dictionary SKK-JISYO.M (GPL-2.0-or-later). Layouts partly based on the Android Open Source Project's LatinIME (Apache 2.0). Optional grammar check by LanguageTool.</p>
+  <p style="margin:0">Screenshots show the app's real keyboard in a made-up chat app; the conversations are fictional.</p>
+</div></footer>
+
+<script>
+{
+const kb=[
+  ["es","Español","Spanish, with ñ on the home row."],
+  ["fr","Français","French, on an AZERTY layout."],
+  ["de","Deutsch","German, on a QWERTZ layout with ü, ö and ä."],
+  ["ru","Русский","Russian, in Cyrillic."],
+  ["el","Ελληνικά","Greek."],
+  ["ar","العربية","Arabic, written right to left."],
+  ["he","עברית","Hebrew, written right to left."],
+  ["hi","हिन्दी","Hindi, in Devanagari."],
+  ["th","ไทย","Thai."],
+  ["ko","한국어","Korean Hangul."],
+  ["ja","日本語","Japanese, on a 12-key flick pad."],
+  ["zh","中文","Chinese, typed in pinyin."],
+  ["ka","ქართული","Georgian."],
+  ["tr","Türkçe","Turkish."]
+];
+const names={es:"Spanish",fr:"French",de:"German",ru:"Russian",el:"Greek",ar:"Arabic",he:"Hebrew",hi:"Hindi",th:"Thai",ko:"Korean",ja:"Japanese",zh:"Chinese",ka:"Georgian",tr:"Turkish"};
+const tabs=document.getElementById("tabs"),img=document.getElementById("kbimg"),cap=document.getElementById("kbcap"),panel=document.getElementById("kbpanel");
+tabs.innerHTML=kb.map(([c,n],i)=>`<button role="tab" id="tab-${c}" lang="${c}" aria-controls="kbpanel" aria-selected="${i===0}" tabindex="${i===0?0:-1}" title="${names[c]}">${n}</button>`).join("");
+const btns=[...tabs.querySelectorAll("button")];
+kb.forEach(([c])=>{const p=new Image();p.src=`img/keyboard-${c}.webp`});
+function pick(i,focus){
+  const [c,,t]=kb[i];
+  btns.forEach((b,j)=>{b.setAttribute("aria-selected",j===i);b.tabIndex=j===i?0:-1});
+  img.src=`img/keyboard-${c}.webp`;img.alt=`The ${names[c]} keyboard layout in Language Keyboard`;
+  cap.textContent=t;panel.setAttribute("aria-labelledby",`tab-${c}`);
+  if(focus)btns[i].focus();
+}
+btns.forEach((b,i)=>b.addEventListener("click",()=>pick(i)));
+tabs.addEventListener("keydown",e=>{
+  const i=btns.indexOf(document.activeElement);if(i<0)return;
+  const n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:btns.length-1}[e.key];
+  if(n===undefined)return;e.preventDefault();pick((n+btns.length)%btns.length,true);
+});
+const langs="Afrikaans, Albanian, Arabic, Belarusian, Bengali, Bulgarian, Catalan, Chinese (Simplified), Croatian, Czech, Danish, Dutch, English, Esperanto, Estonian, Finnish, French, Galician, Georgian, German, Greek, Gujarati, Haitian Creole, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Irish, Italian, Japanese, Kannada, Korean, Latvian, Lithuanian, Macedonian, Malay, Maltese, Marathi, Norwegian, Persian, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swahili, Swedish, Tagalog, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu, Vietnamese, Welsh".split(", ");
+document.getElementById("langs").innerHTML=langs.map(l=>`<li>${l}</li>`).join("");
+}
+</script>
+</body>
+</html>
