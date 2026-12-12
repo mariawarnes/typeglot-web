@@ -10,7 +10,7 @@ It is one static page with no build step:
 - `CNAME`: tells GitHub Pages to serve the site at typeglot.app
 - `404.html`: the not-found page
 - `robots.txt` and `sitemap.xml`: for search engines, pointing at https://typeglot.app/
-- `img/og-image.jpg`: the 1200×630 image used when the link is shared; `img/qr-download.svg`: QR code to typeglot.app/#download, shown on desktop
+- `img/og-image.jpg`: the 1200×630 image used when the link is shared
 - `img/`: the app's screenshots, resized to WebP, plus the app icon at 192 and 512 px and a favicon
 
 ## Run it locally
@@ -37,7 +37,12 @@ Screenshots come from the app's `PromoScreenshotTest`. Each build publishes them
 
 ## Still to do outside the code
 
+- **Waitlist (do this before the waitlist goes live):** create a free Buttondown account with the username `typeglot` (buttondown.com). Then:
+  - Turn on double opt-in and turn off open and click tracking.
+  - Make two tags, `android` and `iphone`. The form on the site sends one of them with each sign-up.
+  - If you pick a different username, change `embed-subscribe/typeglot` in `index.html`. Until the account exists, sign-ups go nowhere.
+  - When Google Play testing opens, export the `android` emails and paste them into the closed test's tester list in Play Console.
+
 - **Search Console:** verify typeglot.app by DNS in Google Search Console (and Bing Webmaster Tools), then submit `https://typeglot.app/sitemap.xml`.
-- **Website analytics:** none is installed. If you want visit and download counts without cookies, sign up for a cookieless tool such as Plausible and add its script with outbound-link tracking, so clicks on the APK link are counted. Then add a line to the footer and `privacy.html` naming the tool. Keep the app itself free of analytics so its claim stays true.
+- **Website analytics:** none is installed. If you want visit and download counts without cookies, sign up for a cookieless tool such as Plausible and add its script with outbound-link tracking, so waitlist sign-ups and clicks are counted. Then add a line to the footer and `privacy.html` naming the tool. Keep the app itself free of analytics so its claim stays true.
 - **Prices and trial terms:** the page shows $29.99/year, $4.99/month and $49.99 lifetime with a 7-day free trial. Check these, how payment and cancelling work, and the FAQ answer "What happens after the 7 days?" before launch.
-- **Release checksums:** once each release publishes a SHA-256 checksum, link to it next to the download button.

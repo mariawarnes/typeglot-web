@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Typeglot: translator keyboard for Android</title>
-<meta name="claude:search" content="The website for Typeglot, an Android translator keyboard that turns everyday chats into practice: you type in the language you're learning and the other person reads theirs. A bright blue app landing page with a demo video, example sentences that cycle through languages, a keyboard picker, privacy facts, plan prices, download steps that explain Android's warnings, and an FAQ.">
-<meta name="description" content="A translator keyboard for Android that turns everyday chats into practice. Type in the language you're learning; they read yours. Translation runs on your phone. Free for 7 days.">
+<meta name="claude:search" content="The website for Typeglot, an Android translator keyboard that turns everyday chats into practice: you type in the language you're learning and the other person reads theirs. A bright blue app landing page with a demo video, example sentences that cycle through languages, a keyboard picker, privacy facts, plan prices, a waitlist sign-up for Android and iPhone, and an FAQ.">
+<meta name="description" content="A translator keyboard for Android that turns everyday chats into practice. Type in the language you're learning; they read yours. Translation runs on your phone. Join the waitlist.">
 <link rel="canonical" href="https://typeglot.app/">
 <meta name="theme-color" content="#1a73e8">
 <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Typeglot","url":"https://typeglot.app/"},{"@context":"https://schema.org","@type":"MobileApplication","name":"Typeglot","alternateName":"Typeglot translator keyboard","url":"https://typeglot.app/","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","description":"A translator keyboard for Android that turns everyday chats into practice: type in the language you're learning and the other person reads theirs, with on-device translation.","image":"https://typeglot.app/img/icon-512.png","inLanguage":"en-GB","offers":{"@type":"Offer","price":"29.99","priceCurrency":"USD","description":"Annual plan, after a 7-day free trial"}}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Typeglot","url":"https://typeglot.app/"},{"@context":"https://schema.org","@type":"MobileApplication","name":"Typeglot","alternateName":"Typeglot translator keyboard","url":"https://typeglot.app/","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","description":"A translator keyboard for Android that turns everyday chats into practice: type in the language you're learning and the other person reads theirs, with on-device translation.","image":"https://typeglot.app/img/icon-512.png","inLanguage":"en-GB"}]</script>
 <link rel="preload" as="image" href="img/01-practice-mode-360.webp" imagesrcset="img/01-practice-mode-360.webp 360w, img/01-practice-mode.webp 720w" imagesizes="(min-width:900px) 300px, 240px" media="(prefers-color-scheme: light)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,6 +52,8 @@ p{margin:0 0 14px;max-width:62ch}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;font-size:17px;border:0;font-family:inherit;cursor:pointer}
 .btn.pri{background:var(--blue);color:light-dark(#fff,#0f1115)}
 .btn.white{background:#fff;color:#1a5fc4}
+.btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)}
+.btn.line:hover{background:rgba(255,255,255,.12)}
 a:focus-visible,button:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .onblue a:focus-visible,.onblue button:focus-visible{outline-color:#fff;box-shadow:0 0 0 6px #0b2a55}
 .meta{font-size:14px;margin:12px 0 0;opacity:.9}
@@ -74,7 +76,10 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .hero .copy{padding-bottom:clamp(36px,6vw,88px);align-self:center}
 .hero .lede{color:rgba(255,255,255,.92);margin-top:20px}
 .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:28px}
-.ctas .txt{color:#fff;font-weight:600}
+.ctas .txt,.meta .txt{color:#fff;font-weight:600}
+.ctas{gap:12px}
+.final .ctas{justify-content:center}
+@media(max-width:560px){.ctas .btn{min-width:14em}}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
 .facts li{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:15px}
 .stage{position:relative;height:clamp(400px,48vw,580px)}
@@ -153,19 +158,31 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .plan.life .p{font-size:28px}
 .small{font-size:14px;color:var(--muted);margin-top:20px}
 
-/* download */
+/* waitlist */
 .dl{display:grid;gap:40px}
-@media(min-width:900px){.dl{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+@media(min-width:900px){.dl{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}}
 .dlcard{background:var(--hero);color:#fff;border-radius:26px;padding:32px;align-self:start}
 .dlcard img.ic{width:64px;height:64px;border-radius:16px;margin-bottom:16px}
-.dlcard h3{font-size:26px}
+.dlcard h2{font-size:clamp(28px,3.4vw,36px);margin-bottom:8px}
 .dlcard p{color:rgba(255,255,255,.92)}
-.dlcard a.lnk{color:#fff}
-.qr{display:none;margin-top:24px;gap:16px;align-items:center;background:rgba(255,255,255,.12);border-radius:18px;padding:14px}
-.qr img{width:104px;height:104px;background:#fff;border-radius:10px;padding:6px;flex:none}
-.qr p{margin:0 0 8px;font-size:15px}
-.qr button{background:none;border:1px solid #fff;color:#fff;border-radius:999px;min-height:40px;padding:0 14px;font:inherit;font-size:14px;cursor:pointer}
-@media(hover:hover) and (pointer:fine) and (min-width:900px){.qr{display:flex}}
+.dlcard a{color:#fff}
+.wl fieldset{border:0;padding:0;margin:20px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wl legend{font-weight:600;margin-bottom:10px;padding:0}
+.wl .opt{position:relative}
+.wl .opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.wl .opt span{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:2px solid rgba(255,255,255,.55);border-radius:14px;font-weight:600;padding:0 12px;text-align:center}
+.wl .opt input:checked+span{background:#fff;color:#0d2a52;border-color:#fff}
+.wl .opt input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+.wl label.em{display:block;font-weight:600;margin:20px 0 8px}
+.wl .row{display:flex;flex-wrap:wrap;gap:10px}
+.wl input[type=email]{flex:1 1 220px;min-height:52px;border:0;border-radius:999px;padding:0 20px;font:inherit;font-size:17px;color:#15181d;background:#fff}
+.wl input[type=email]:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wl button{flex:none;min-height:52px}
+.wl .hint{font-size:15px;margin:12px 0 0}
+.wl .fine{font-size:14px;margin:16px 0 0;color:rgba(255,255,255,.85)}
+.wl .done{font-weight:600;font-size:18px;margin:20px 0 0}
+.wl .done:empty{display:none}
+.wl.sent .hide{display:none}
 ol.how{list-style:none;padding:0;margin:0;counter-reset:h}
 ol.how li{counter-increment:h;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
 ol.how li::before{content:counter(h);font-size:32px;font-weight:800;color:var(--blue);line-height:1}
@@ -205,7 +222,7 @@ footer p{max-width:none}
 <nav aria-label="Main" class="onblue"><div class="wrap">
   <a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="34" height="34">Typeglot</a>
   <div class="links"><a href="#demo">Demo</a><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
-  <a class="btn white" href="#download">Download</a>
+  <a class="btn white" href="#waitlist">Join the waitlist</a>
 </div></nav>
 
 <header class="band hero onblue" id="top"><div class="wrap">
@@ -213,10 +230,10 @@ footer p{max-width:none}
     <h1>Every message is practice.</h1>
     <p class="lede">Typeglot is a translator keyboard for Android. Type in the language you're learning; the person you're chatting with reads yours.</p>
     <div class="ctas">
-      <a class="btn white" href="#download">Download for Android</a>
-      <a class="txt" href="#demo">Watch the demo</a>
+      <a class="btn white" href="#waitlist" data-p="android">Android waitlist</a>
+      <a class="btn line" href="#waitlist" data-p="iphone">iPhone waitlist</a>
     </div>
-    <p class="meta">Free for 7 days, then $29.99 a year · 70 MB APK · not on Google Play yet</p>
+    <p class="meta">Coming to Google Play. Free for 7 days, then $29.99 a year. <a class="txt" href="#demo">Watch the demo</a></p>
     <ul class="facts"><li>59 languages</li><li>Translation on your phone</li><li>No account</li></ul>
   </div>
   <div class="stage">
@@ -306,35 +323,46 @@ footer p{max-width:none}
     <div class="plan"><h3>Monthly</h3><div class="p">$4.99 <small>a month</small></div><p>For a trip or a busy season.</p></div>
     <div class="plan life"><h3>Lifetime</h3><div class="p">$49.99 <small>once</small></div><p>Pay once, keep it.</p></div>
   </div>
-  <p class="small">Prices in US dollars; local prices may differ.</p>
+  <p class="small">Planned prices at launch, in US dollars; local prices may differ.</p>
 </div></section>
 
-<section class="band soft" id="download"><div class="wrap dl">
+<section class="band soft" id="waitlist"><div class="wrap dl">
   <div class="dlcard onblue">
     <img class="ic" src="img/icon-192.png" alt="" width="64" height="64">
-    <h3>Get Typeglot for Android</h3>
-    <p>Free for 7 days, then $29.99 a year.</p>
-    <a class="btn white" id="apk" href="https://github.com/mariawarnes/language-keyboard/releases/download/latest/language-keyboard.apk">Download the APK (70 MB)</a>
-    <p class="meta">Not on Google Play yet, so Android asks a few questions. <a class="lnk" href="https://github.com/mariawarnes/language-keyboard/releases">Release notes</a></p>
-    <div class="qr">
-      <img src="img/qr-download.svg" alt="QR code for typeglot.app/#download" width="104" height="104">
-      <div><p>On a computer? Scan this with your Android phone, or send yourself the link.</p><button type="button" id="copy">Copy link</button> <span id="copied" role="status" style="font-size:14px"></span></div>
-    </div>
+    <h2>Be first to try Typeglot.</h2>
+    <p>Typeglot is getting ready for Google Play. Join the waitlist and we'll email you when you can get it.</p>
+    <form class="wl" id="wl" action="https://buttondown.com/api/emails/embed-subscribe/typeglot" method="post">
+      <fieldset class="hide">
+        <legend>Which phone do you use?</legend>
+        <label class="opt"><input type="radio" name="tag" value="android" checked><span>Android</span></label>
+        <label class="opt"><input type="radio" name="tag" value="iphone"><span>iPhone</span></label>
+      </fieldset>
+      <label class="em hide" for="wl-email">Email address</label>
+      <div class="row hide">
+        <input type="email" id="wl-email" name="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="wl-hint wl-fine">
+        <button class="btn white" type="submit">Join the waitlist</button>
+      </div>
+      <input type="hidden" name="embed" value="1">
+      <p class="hint hide" id="wl-hint" data-android="Android: you can also help test it on Google Play before launch. Use the email of your Google account." data-iphone="iPhone: there's no iPhone version yet. We'll only email you if one is made.">Android: you can also help test it on Google Play before launch. Use the email of your Google account.</p>
+      <p class="fine hide" id="wl-fine">We send one email to confirm, then only testing and launch news. Unsubscribe from any email. <a href="/privacy#waitlist">How we handle your email</a></p>
+      <p class="done" id="wl-done" role="status" tabindex="-1"></p>
+    </form>
   </div>
   <div>
-    <h2>Set up in about three minutes.</h2>
+    <h2>What happens next</h2>
     <ol class="how">
-      <li><div><h3>Download and open the APK</h3><p>Allow installs from your browser when asked.</p><span class="see">You may see: “Play Protect hasn't seen this app before”. Tap <b>Scan app</b>, then install.</span></div></li>
-      <li><div><h3>Turn the keyboard on</h3><p>Open Typeglot and follow the setup card.</p><span class="see">Android shows the same warning for every keyboard that isn't built in: that it could collect what you type. Typeglot translates on your phone and has no analytics.</span></div></li>
-      <li><div><h3>Pick your languages</h3><p>The language you're learning and your own. Download the pack, ideally on Wi-Fi.</p></div></li>
-      <li><div><h3>Try it in any chat</h3><p>Updates keep your settings.</p></div></li>
+      <li><div><h3>Confirm your email</h3><p>Tap the link in the email we send, so we know it's really you.</p></div></li>
+      <li><div><h3>Android: get a testing invite</h3><p>When testing opens, we'll email you a link to install Typeglot from Google Play and try it in your own chats.</p></div></li>
+      <li><div><h3>Hear on launch day</h3><p>One email when Typeglot is on Google Play. iPhone sign-ups only hear from us if an iPhone version is made.</p></div></li>
     </ol>
   </div>
 </div></section>
 
 <section class="band" id="faq"><div class="wrap faq">
   <h2>Questions</h2>
-  <details><summary>Is it safe to install from outside the Play Store?</summary><p>Typeglot isn't on Google Play yet, so Android asks you to allow the install and Play Protect may offer to scan it; let it. The app's code is public on GitHub. Translation happens on your phone, and the app doesn't send your typing anywhere unless you turn on the online grammar check.</p></details>
+  <details><summary>When can I get it?</summary><p>Typeglot is getting ready for Google Play, and there's no date yet. <a href="#waitlist">Join the Android waitlist</a> to help test it early and hear on launch day.</p></details>
+  <details><summary>Is there an iPhone version?</summary><p>Not yet. <a href="#waitlist" data-p="iphone">Join the iPhone waitlist</a> and we'll email you if one is made.</p></details>
+  <details><summary>Why does Android warn me when I turn the keyboard on?</summary><p>Android shows the same warning for every keyboard that isn't built in: that it could collect what you type. Typeglot translates on your phone, has no analytics, and doesn't send your typing anywhere unless you turn on the online grammar check.</p></details>
   <details><summary>What happens after the 7 days?</summary><p>Choose the yearly, monthly or lifetime plan to keep translating and practising.</p></details>
   <details><summary>Does it work offline?</summary><p>Yes, once the language pack for your pair is downloaded. Only the optional grammar check needs the internet.</p></details>
   <details><summary>Which apps does it work in?</summary><p>Any app with a text box. Password, email-address and number fields are never translated; browser address bars only if you switch that on.</p></details>
@@ -345,18 +373,18 @@ footer p{max-width:none}
 
 <section class="band final onblue"><div class="wrap">
   <h2>Every message is practice.</h2>
-  <p class="lede" style="color:rgba(255,255,255,.92)">Free for 7 days, then $29.99 a year.</p>
-  <a class="btn white" href="#download">Download for Android</a>
+  <p class="lede" style="color:rgba(255,255,255,.92)">Coming to Google Play. Join the waitlist to try it first.</p>
+  <div class="ctas"><a class="btn white" href="#waitlist" data-p="android">Android waitlist</a><a class="btn line" href="#waitlist" data-p="iphone">iPhone waitlist</a></div>
 </div></section>
 </main>
 
 <footer class="band onblue"><div class="wrap">
-  <div class="links"><a href="/privacy">Privacy</a><a href="https://github.com/mariawarnes/language-keyboard/releases">Release notes</a><a href="https://github.com/mariawarnes/language-keyboard">Code on GitHub</a></div>
+  <div class="links"><a href="/privacy">Privacy</a><a href="https://github.com/mariawarnes/language-keyboard">Code on GitHub</a></div>
   <p>Typeglot is made by an independent developer.</p>
   <p>Translation by Google ML Kit on-device translation. Word lists from FrequencyWords by Hermit Dave (OpenSubtitles, CC BY-SA 4.0). Japanese dictionary SKK-JISYO.M (GPL-2.0-or-later). Layouts partly based on the Android Open Source Project's LatinIME (Apache 2.0). Optional grammar check by LanguageTool. Screenshots and video show the real keyboard in a made-up chat app.</p>
 </div></footer>
 
-<div class="stick onblue" id="stick" aria-hidden="true"><span>Free for 7 days, then $29.99 a year</span><a class="btn white" href="#download" tabindex="-1">Download</a></div>
+<div class="stick onblue" id="stick" aria-hidden="true"><span>Coming to Google Play</span><a class="btn white" href="#waitlist" tabindex="-1">Join the waitlist</a></div>
 
 <script>
 {
@@ -445,18 +473,27 @@ function setPaused(p){
 setPaused(paused);
 pb.addEventListener("click",()=>setPaused(!paused));
 
-/* sticky download bar on phones: after the hero, hidden at the download section */
-const stick=document.getElementById("stick"),hero=document.getElementById("top"),dl=document.getElementById("download");
+/* sticky waitlist bar on phones: after the hero, hidden at the waitlist section */
+const stick=document.getElementById("stick"),hero=document.getElementById("top"),dl=document.getElementById("waitlist");
 let pastHero=false,atDl=false;
 const upd=()=>stick.classList.toggle("on",pastHero&&!atDl);
 new IntersectionObserver(([e])=>{pastHero=!e.isIntersecting;upd()}).observe(hero);
 new IntersectionObserver(([e])=>{atDl=e.isIntersecting;upd()}).observe(dl);
 
-/* copy link (desktop) */
-const cp=document.getElementById("copy"),cs=document.getElementById("copied");
-cp.addEventListener("click",async()=>{
-  const u="https://typeglot.app/#download";
-  try{await navigator.clipboard.writeText(u);cs.textContent="Copied"}catch{cs.textContent=u}
+/* waitlist: buttons pick the phone, the form signs up without leaving the page */
+const wl=document.getElementById("wl"),em=document.getElementById("wl-email"),hint=document.getElementById("wl-hint"),done=document.getElementById("wl-done");
+const choose=v=>{const r=wl.querySelector(`input[name=tag][value=${v}]`);if(r)r.checked=true;hint.textContent=hint.dataset[v]};
+wl.addEventListener("change",e=>{if(e.target.name==="tag")choose(e.target.value)});
+document.querySelectorAll("a[data-p]").forEach(a=>a.addEventListener("click",()=>{choose(a.dataset.p);setTimeout(()=>em.focus({preventScroll:true}),400)}));
+wl.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const btn=wl.querySelector("button");btn.disabled=true;btn.textContent="Joining…";
+  try{
+    await fetch(wl.action,{method:"POST",body:new FormData(wl),mode:"no-cors"});
+    wl.classList.add("sent");
+    done.textContent=`Nearly done. We've sent an email to ${em.value}: tap the link in it to confirm.`;
+    done.focus();
+  }catch{wl.submit()}
 });
 
 /* languages */
