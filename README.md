@@ -6,7 +6,7 @@ It is one static page with no build step:
 
 - `index.html`: the whole landing page (HTML, CSS and a small script for the cycling languages, keyboard picker, demo video, pause control, sticky mobile bar and copy-link button)
 - `privacy.html`: how the app handles data, served at `/privacy`
-- `media/`: the demo video (the demo part of the promo, without the title and end cards) as MP4 and WebM, plus its poster frame
+- `media/`: the demo video (the demo part of the 9:16 promo, without the title and end cards) as MP4 and WebM at 720×1280, plus its poster frame
 - `robots.txt` and `sitemap.xml`: for search engines, pointing at https://typeglot.app/
 - `img/og-image.jpg`: the 1200×630 image used when the link is shared; `img/qr-download.svg`: QR code to typeglot.app/#download, shown on desktop
 - `img/`: the app's screenshots, resized to WebP, plus the app icon at 192 and 512 px and a favicon

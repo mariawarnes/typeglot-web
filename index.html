@@ -86,8 +86,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 
 /* phone frame */
 .phone{border-radius:40px;padding:9px;background:#15171b;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),inset 0 0 0 1.5px #3a3d44}
-.phone img,.phone video{width:100%;border-radius:31px;aspect-ratio:1233/2673;object-fit:cover;background:#eef1f6}
-.phone video{aspect-ratio:600/1300}
+.phone img{width:100%;border-radius:31px;aspect-ratio:1233/2673;object-fit:cover;background:#eef1f6}
 
 /* cycling words */
 .tk{display:inline-block;transition:opacity .3s,transform .3s}
@@ -98,7 +97,8 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 
 /* demo */
 .demo{display:grid;gap:clamp(32px,5vw,72px);align-items:center}
-.demo .phone{max-width:300px;margin:0 auto}
+.vcard{max-width:340px;width:100%;margin:0 auto;border-radius:28px;overflow:hidden;background:#1a73e8;box-shadow:0 30px 60px -24px rgba(26,115,232,.55)}
+.vcard video{width:100%;aspect-ratio:9/16;object-fit:cover}
 .demo ol{padding-left:22px;margin:0 0 20px;color:var(--muted)}
 .demo ol li{margin-bottom:6px}
 @media(min-width:900px){.demo{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}}
@@ -231,8 +231,8 @@ footer p{max-width:none}
 
 <main>
 <section class="band" id="demo"><div class="wrap demo">
-  <div class="phone">
-    <video id="vid" muted loop playsinline controls preload="none" poster="media/demo-poster.webp" width="600" height="1300" aria-describedby="vidtxt">
+  <div class="vcard">
+    <video id="vid" muted loop playsinline controls preload="none" poster="media/demo-poster.webp" width="720" height="1280" aria-describedby="vidtxt">
       <source src="media/demo.mp4" type="video/mp4">
       <source src="media/demo.webm" type="video/webm">
     </video>
@@ -241,11 +241,10 @@ footer p{max-width:none}
     <h2>See it in 50 seconds.</h2>
     <p class="lede">A real chat, typed with Typeglot. The video has no sound.</p>
     <ol id="vidtxt">
-      <li>Typing in Spanish while the message box fills with English.</li>
-      <li>Suggestions, accents and autocorrect in Spanish.</li>
-      <li>A mistake underlined and explained, then fixed in one tap.</li>
-      <li>Direct mode: typing in English and seeing how to say it in Spanish.</li>
-      <li>The same chat typed in Arabic, Hindi and Korean.</li>
+      <li>Practice mode, learning French: suggestions as you type, while the message box fills with English.</li>
+      <li>Mistakes, learning Italian: tap a mark to see why it's wrong, then tap to fix it.</li>
+      <li>Direct mode, learning Japanese: type in English and see how to say it in Japanese.</li>
+      <li>A native keyboard for each language: the same chat typed in Japanese, Russian and Korean.</li>
     </ol>
   </div>
 </div></section>
