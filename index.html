@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Typeglot: translator keyboard for Android</title>
-<meta name="claude:search" content="The website for Typeglot, an Android translator keyboard for practising a language while you chat: you type in the language you're learning and your messages arrive translated into your own. It offers a free trial. A bright blue app landing page with phone screenshots, a three-step explainer, a language keyboard picker, privacy notes, install steps and an FAQ.">
+<meta name="claude:search" content="The website for Typeglot, an Android translator keyboard for practising a language while you chat: you type in the language you're learning and your messages arrive translated into your own. It offers a free trial. A bright blue app landing page with phone screenshots, a three-step explainer, example sentences that cycle through languages, a language keyboard picker, privacy notes, install steps and an FAQ.">
 <meta name="description" content="A translator keyboard for Android that turns everyday chats into practice. Type in the language you're learning, and your messages arrive translated into your own. On-device and private, with a free trial.">
 <link rel="canonical" href="https://typeglot.app/">
 <meta name="theme-color" content="#1a73e8">
@@ -85,6 +85,14 @@ nav .dl{background:#fff;color:#1a73e8;min-height:40px;padding:0 18px;font-size:1
 /* phone frame */
 .phone{border-radius:40px;padding:9px;background:#15171b;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),inset 0 0 0 1.5px #3a3d44}
 .phone img{width:100%;border-radius:31px;aspect-ratio:1233/2673;object-fit:cover}
+.tk{display:inline-block;transition:opacity .28s,transform .28s}
+.tk.swap{opacity:0;transform:translateY(.35em)}
+@media(prefers-reduced-motion:reduce){.tk{transition:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--key);border-radius:999px;padding:2px 4px;font-weight:700;font-size:15px;vertical-align:middle}
+.pill b{background:var(--blue);color:light-dark(#fff,#0f1115);border-radius:999px;padding:1px 10px}
+.pill i{font-style:normal;color:var(--muted);padding:1px 8px 1px 0}
+.eg{font-size:14px;color:var(--muted);margin:0 0 4px}
 .dk{display:none}
 :root[data-theme=dark] .dk{display:block}:root[data-theme=dark] .lt{display:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dk{display:block}:root:not([data-theme=light]) .lt{display:none}}
@@ -95,7 +103,8 @@ nav .dl{background:#fff;color:#1a73e8;min-height:40px;padding:0 18px;font-size:1
 .steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);color:light-dark(#fff,#0f1115);font-weight:800;margin-bottom:16px}
 .bar{display:grid;gap:8px;margin-top:16px;font-size:16px}
 .bar div{border-radius:14px;padding:10px 14px;background:var(--key)}
-.bar .out{background:light-dark(#d3e3fd,#1f3a63);text-decoration:underline}
+.bar .out{background:light-dark(#d3e3fd,#1f3a63)}
+.bar .tk{display:block}
 .bar span{font-size:13px;color:var(--muted);display:block}
 
 /* split sections */
@@ -205,21 +214,21 @@ footer p{max-width:none}
       <img class="dk" src="img/05-practice-mode-dark.webp" alt="Typeglot in dark mode, typing Spanish with an English translation" width="720" height="1561">
     </div>
     <div class="phone p2"><img src="img/02-mistake-explained.webp" alt="" width="720" height="1561" loading="lazy"></div>
-    <div class="say a" aria-hidden="true">¡Sí! Me encantaría ir<small>what you type</small></div>
-    <div class="say b" aria-hidden="true">Yes! I would love to go<small>what they read</small></div>
+    <div class="say a" aria-hidden="true"><span class="tk" data-k="say" lang="es" aria-hidden="true">¡Sí! Me encantaría ir</span><small>what you type, in <span class="tk" data-k="name" aria-hidden="true">Spanish</span></small></div>
+    <div class="say b" aria-hidden="true">Yes! I would love to go<small>what they read, in yours</small></div>
   </div>
 </div></header>
 
 <main>
 <section class="band" id="how"><div class="wrap">
-  <h2>Type in Spanish. They read English.</h2>
+  <h2>Type in <span class="tk" data-k="name" aria-hidden="true">Spanish</span><span class="sr">the language you're learning</span>. They read yours.</h2>
   <p class="lede">Every message you send becomes a little practice, without slowing the conversation down. It works in any app with a text box: chats, email, search.</p>
   <ol class="steps">
     <li><h3>Type in the language you're learning</h3><p>A bar above the keys shows what you wrote, with mistakes underlined like a word processor.</p>
-      <div class="bar"><div>¡Sí! Me encantaría ir<span>the bar above the keys</span></div></div></li>
+      <div class="bar"><div><span class="tk" data-k="say" lang="es" aria-hidden="true">¡Sí! Me encantaría ir</span><span>the bar above the keys</span></div></div></li>
     <li><h3>They get your own language</h3><p>The app you're typing in receives the translation, updated live as you type.</p>
-      <div class="bar"><div class="out">Yes! I would love to go<span style="text-decoration:none">the message box</span></div></div></li>
-    <li><h3>Press ✓ and carry on</h3><p>The sentence is kept and you send as normal. Your friend reads English; you wrote Spanish.</p></li>
+      <div class="bar"><div class="out"><u>Yes! I would love to go</u><span>the message box</span></div></div></li>
+    <li><h3>Press ✓ and carry on</h3><p>The sentence is kept and you send as normal. Your friend reads your language; you wrote it in <span class="tk" data-k="name" aria-hidden="true">Spanish</span><span class="sr">the language you're learning</span>.</p></li>
   </ol>
   <p style="margin-top:28px;color:var(--muted)">Works best once you can put simple sentences together (about A2 level) and up. It's practice for real conversations, not a first course.</p>
 </div></section>
@@ -228,7 +237,8 @@ footer p{max-width:none}
   <div class="media"><div class="phone"><img src="img/02-mistake-explained.webp" alt="Spanish mistakes underlined, with an explanation of why “la ciudad” is feminine and a one-tap fix" width="720" height="1561" loading="lazy"></div></div>
   <div>
     <h2>Mistakes, explained: not just what's wrong, but how to tell.</h2>
-    <p class="demo" lang="es">Este es <span class="sqb">el</span> <span class="sq">cuidad</span></p>
+    <p class="eg">Example in Spanish</p>
+    <p class="demo" lang="es" style="margin-top:0">Este es <span class="sqb">el</span> <span class="sq">cuidad</span></p>
     <div class="tip"><span>Use “la”, not “el”: “ciudad” is feminine: nouns ending in <i>-dad</i> are always feminine.</span><b lang="es">la</b></div>
     <ul class="ticks">
       <li>Red squiggles for spelling and missing accents, and they work offline.</li>
@@ -241,12 +251,12 @@ footer p{max-width:none}
 
 <section class="band" id="modes"><div class="wrap">
   <h2>Two modes, one tap apart.</h2>
-  <p class="lede">Switch with the ES | EN toggle on the left of the bar, whenever you like.</p>
+  <p class="lede">Switch with the toggle on the left of the bar, whenever you like: <span class="pill" aria-hidden="true"><b><span class="tk" data-k="code" aria-hidden="true">ES</span></b><i>EN</i></span><span class="sr">your learning language and your own</span></p>
   <div class="modes">
     <figure><div class="phone"><img src="img/01-practice-mode.webp" alt="Practice mode: typing in Spanish while the message box shows the English translation" width="720" height="1561" loading="lazy"></div>
-      <figcaption><span class="tag">ES</span><h3>Practice mode</h3><p>Write in the language you're learning. The other person gets your own language, and you get the practice.</p></figcaption></figure>
+      <figcaption><span class="tag"><span class="tk" data-k="code" aria-hidden="true">ES</span><span class="sr">Learning language</span></span><h3>Practice mode</h3><p>Write in the language you're learning. The other person gets your own language, and you get the practice.</p></figcaption></figure>
     <figure><div class="phone"><img src="img/03-direct-mode.webp" alt="Direct mode: typing in English with a live Spanish translation above the keys" width="720" height="1561" loading="lazy"></div>
-      <figcaption><span class="tag">EN</span><h3>Direct mode</h3><p>For busy moments: type in your own language and the bar shows the live translation in the one you're learning, so you still pick something up.</p></figcaption></figure>
+      <figcaption><span class="tag">Yours</span><h3>Direct mode</h3><p>For busy moments: type in your own language and the bar shows the live translation in the one you're learning, so you still pick something up.</p></figcaption></figure>
   </div>
 </div></section>
 
@@ -267,7 +277,7 @@ footer p{max-width:none}
     </div>
   </div>
   <ul class="ticks" style="margin-top:36px;columns:2 300px;column-gap:40px">
-    <li>Accent-tolerant suggestions: type <code>cancion</code>, get <code>canción</code></li>
+    <li>Accent-tolerant suggestions: type <code><span class="tk" data-k="typo" lang="es" aria-hidden="true">cancion</span></code>, get <code><span class="tk" data-k="fix" lang="es" aria-hidden="true">canción</span></code><span class="sr">cancion becomes canción</span></li>
     <li>Autocorrect and swipe typing</li>
     <li>Slide along the space bar to move the cursor</li>
     <li>Each can be switched off, and it all comes in light and dark</li>
@@ -366,12 +376,47 @@ function pick(i,focus){
   cap.textContent=t;panel.setAttribute("aria-labelledby",`tab-${c}`);
   if(focus)btns[i].focus();
 }
-btns.forEach((b,i)=>b.addEventListener("click",()=>pick(i)));
+let auto=true;
+btns.forEach((b,i)=>b.addEventListener("click",()=>{auto=false;pick(i)}));
 tabs.addEventListener("keydown",e=>{
   const i=btns.indexOf(document.activeElement);if(i<0)return;
   const n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:btns.length-1}[e.key];
-  if(n===undefined)return;e.preventDefault();pick((n+btns.length)%btns.length,true);
+  if(n===undefined)return;e.preventDefault();auto=false;pick((n+btns.length)%btns.length,true);
 });
+const T=[
+  {c:"es",n:"Spanish",say:"¡Sí! Me encantaría ir",typo:"cancion",fix:"canción"},
+  {c:"ja",n:"Japanese",say:"うん、ぜひ行きたい！"},
+  {c:"fr",n:"French",say:"Oui ! J'adorerais y aller",typo:"francais",fix:"français"},
+  {c:"ar",n:"Arabic",say:"نعم! أودّ الذهاب",rtl:1},
+  {c:"de",n:"German",say:"Ja! Da komme ich gern mit",typo:"fur",fix:"für"},
+  {c:"ko",n:"Korean",say:"응, 꼭 가고 싶어!"},
+  {c:"ru",n:"Russian",say:"Да! С удовольствием пойду"},
+  {c:"tr",n:"Turkish",say:"Evet! Gitmeyi çok isterim"},
+  {c:"el",n:"Greek",say:"Ναι! Θα ήθελα πολύ να πάω"},
+  {c:"zh",n:"Chinese",say:"好啊！我很想去"},
+  {c:"he",n:"Hebrew",say:"כן! אשמח לבוא",rtl:1}
+];
+const A=T.filter(t=>t.typo);
+const tks=[...document.querySelectorAll(".tk")];
+let ti=0,ai=0;
+function setTk(el,t){
+  const k=el.dataset.k,a=A[ai];
+  const v=k==="name"?t.n:k==="code"?t.c.toUpperCase():k==="say"?t.say:k==="typo"?a.typo:a.fix;
+  if(el.textContent===v)return;
+  const L=k==="say"?t.c:(k==="typo"||k==="fix")?a.c:null;
+  el.classList.add("swap");
+  setTimeout(()=>{el.textContent=v;if(L){el.lang=L;el.dir=(k==="say"&&t.rtl)?"rtl":"ltr"}el.classList.remove("swap")},280);
+}
+function step(){
+  ti=(ti+1)%T.length;
+  if(T[ti].typo)ai=A.indexOf(T[ti]);
+  tks.forEach(el=>setTk(el,T[ti]));
+  if(auto){const i=kb.findIndex(([c])=>c===T[ti].c);if(i>=0)pick(i)}
+}
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  let timer=setInterval(step,2800);
+  document.addEventListener("visibilitychange",()=>{clearInterval(timer);if(!document.hidden)timer=setInterval(step,2800)});
+}
 const langs="Afrikaans, Albanian, Arabic, Belarusian, Bengali, Bulgarian, Catalan, Chinese (Simplified), Croatian, Czech, Danish, Dutch, English, Esperanto, Estonian, Finnish, French, Galician, Georgian, German, Greek, Gujarati, Haitian Creole, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Irish, Italian, Japanese, Kannada, Korean, Latvian, Lithuanian, Macedonian, Malay, Maltese, Marathi, Norwegian, Persian, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swahili, Swedish, Tagalog, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu, Vietnamese, Welsh".split(", ");
 document.getElementById("langs").innerHTML=langs.map(l=>`<li>${l}</li>`).join("");
 }
