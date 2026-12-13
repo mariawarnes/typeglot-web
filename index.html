@@ -593,6 +593,8 @@ em.addEventListener("input",()=>{clearTimeout(gmT);if(!gm.hidden)checkGm();else 
 em.addEventListener("blur",checkGm);
 wl.addEventListener("change",e=>{if(e.target.name==="utm_campaign")choose(e.target.value)});
 document.querySelectorAll("a[data-p]").forEach(a=>a.addEventListener("click",()=>{choose(a.dataset.p);setTimeout(()=>em.focus({preventScroll:true}),400)}));
+/* start on iPhone for visitors on an iPhone or iPad (iPads report as a Mac with touch); checked in the browser only, nothing is stored */
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))choose("iphone");
 wl.addEventListener("submit",async e=>{
   e.preventDefault();
   const btn=wl.querySelector("button[type=submit]");btn.disabled=true;btn.textContent="Joining…";
