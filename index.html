@@ -179,13 +179,16 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .wl input[type=email]:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .wl button{flex:none;min-height:52px}
 .wl .hint{font-size:15px;margin:12px 0 0}
-.wl .gm{order:2;flex:1 1 100%;display:flex;gap:12px;align-items:flex-start;margin:2px 0 4px;padding:14px 16px;border-radius:14px;background:#fde293;color:#3d2c00;font-size:15px;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.wl .field{position:relative;flex:1 1 220px;display:flex}
+.wl .field input{flex:1;min-width:0}
+.wl .gm{position:absolute;left:4px;bottom:calc(100% + 14px);z-index:5;width:min(330px,calc(100% - 8px));margin:0;padding:12px 40px 12px 16px;border-radius:18px 18px 18px 6px;background:#fff;color:#15181d;font-size:15px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.28);transform-origin:20px 100%}
 .wl .gm[hidden]{display:none}
-.wl .gm::before{content:"!";flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#3d2c00;color:#fde293;font-weight:800;font-size:15px;margin-top:1px}
-.wl .gm b{display:block;font-size:16px}
-.wl .row input{order:1}.wl .row button{order:3}
-.wl input[type=email].warn{box-shadow:0 0 0 3px #fde293}
-@media(prefers-reduced-motion:no-preference){.wl .gm:not([hidden]){animation:gmIn .25s ease-out}@keyframes gmIn{from{opacity:0;transform:translateY(-6px)}}}
+.wl .gm::after{content:"";position:absolute;left:18px;top:100%;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
+.wl .gm b{display:block;font-size:16px;margin-bottom:2px}
+.wl .gm .x{min-height:0;padding:0;position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;border-radius:50%;background:none;color:#555c66;font:inherit;font-size:20px;line-height:1;cursor:pointer}
+.wl .gm .x:hover{background:#f1f3f4}
+.wl .gm .x:focus-visible{outline:2px solid #1967d2;outline-offset:1px}
+@media(prefers-reduced-motion:no-preference){.wl .gm:not([hidden]){animation:gmIn .22s cubic-bezier(.2,.9,.3,1.3)}@keyframes gmIn{from{opacity:0;transform:scale(.85) translateY(6px)}}}
 .wl .fine{font-size:14px;margin:16px 0 0;color:rgba(255,255,255,.85)}
 .wl .done{font-weight:600;font-size:18px;margin:20px 0 0}
 .wl .done:empty{display:none}
@@ -346,8 +349,10 @@ footer p{max-width:none}
       </fieldset>
       <label class="em hide" for="wl-email">Email address</label>
       <div class="row hide">
-        <input type="email" id="wl-email" name="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="wl-hint wl-fine">
-        <p class="gm" id="wl-gm" role="status" hidden><span><b>Is this your Google Play email?</b>Testing invites only reach the email on your Google account. If this is it, you're all set.</span></p>
+        <div class="field">
+          <input type="email" id="wl-email" name="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="wl-hint wl-fine">
+          <div class="gm" id="wl-gm" role="status" hidden><b>Is this your Google Play email?</b>Testing invites only reach the email on your Google account. If this is it, you're all set.<button type="button" class="x" id="wl-gm-x" aria-label="Close">×</button></div>
+        </div>
         <button class="btn white" type="submit">Join the waitlist</button>
       </div>
       <input type="hidden" name="embed" value="1">
@@ -496,7 +501,11 @@ const wl=document.getElementById("wl"),em=document.getElementById("wl-email"),hi
 const phone=document.getElementById("wl-phone");
 const gm=document.getElementById("wl-gm");
 /* Android testers need their Google Play email; any address can be a Google account, so this only asks, never blocks */
-const checkGm=()=>{const v=em.value.trim().toLowerCase(),m=/^[^@\s]+@([^@\s]+\.[a-z]{2,})$/.exec(v);const show=!!(phone.value==="android"&&m&&!/^(gmail|googlemail)\.com$/.test(m[1]));gm.hidden=!show;em.classList.toggle("warn",show)};
+const checkGm=()=>{const v=em.value.trim().toLowerCase(),m=/^[^@\s]+@([^@\s]+\.[a-z]{2,})$/.exec(v);const show=!!(phone.value==="android"&&m&&!/^(gmail|googlemail)\.com$/.test(m[1])&&v!==gmShut);gm.hidden=!show};
+let gmShut="";
+const shutGm=()=>{gmShut=em.value.trim().toLowerCase();gm.hidden=true};
+document.getElementById("wl-gm-x").addEventListener("click",()=>{shutGm();em.focus()});
+em.addEventListener("keydown",e=>{if(e.key==="Escape"&&!gm.hidden)shutGm()});
 let gmT;
 const choose=v=>{const r=wl.querySelector(`input[name=utm_campaign][value=${v}]`);if(r)r.checked=true;phone.value=v;hint.textContent=hint.dataset[v];checkGm()};
 /* check as they type: straight away once shown, after a short pause otherwise so half-typed domains don't flash it */
@@ -506,7 +515,7 @@ wl.addEventListener("change",e=>{if(e.target.name==="utm_campaign")choose(e.targ
 document.querySelectorAll("a[data-p]").forEach(a=>a.addEventListener("click",()=>{choose(a.dataset.p);setTimeout(()=>em.focus({preventScroll:true}),400)}));
 wl.addEventListener("submit",async e=>{
   e.preventDefault();
-  const btn=wl.querySelector("button");btn.disabled=true;btn.textContent="Joining…";
+  const btn=wl.querySelector("button[type=submit]");btn.disabled=true;btn.textContent="Joining…";
   try{
     await fetch(wl.action,{method:"POST",body:new FormData(wl),mode:"no-cors"});
     wl.classList.add("sent");
