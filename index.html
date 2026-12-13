@@ -121,41 +121,24 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 @media(max-width:899px){.vcard{max-width:290px}.demo>div:last-child{display:contents}.demo .eyebrow{order:1;justify-self:start;margin-bottom:-18px}.demo h2{order:2;margin-bottom:-20px}.demo .lede{order:3;margin:0}.demo .vcard{order:4}.demo ol{order:5}}
 
 /* how */
-.cmp{margin-top:36px}
-.cmp table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
-.cmp th,.cmp td{padding:16px 12px;border-top:1px solid var(--line);text-align:center;vertical-align:middle;font-size:15px;line-height:1.3}
-.cmp thead th,.cmp thead td{border-top:0;font-weight:700;vertical-align:bottom}
-.cmp tbody th{text-align:left;font-weight:600;width:28%;padding-left:0}
-.cmp .us{background:light-dark(#f3f7fe,#18243a);border-left:2px solid var(--blue);border-right:2px solid var(--blue)}
-.cmp thead .us{border-top:2px solid var(--blue);border-radius:20px 20px 0 0;color:var(--blue);font-size:18px;padding-top:20px}
-.cmp thead .us img{display:block;margin:0 auto 8px;border-radius:9px}
-.cmp tbody tr:last-child .us{border-bottom:2px solid var(--blue);border-radius:0 0 20px 20px}
-.cmp .sh{display:none}
-.cmp td::before{display:block;margin:0 auto;line-height:1;font-weight:800}
-.cmp .y::before{content:"✓" / "";font-size:22px;color:var(--muted)}
-.cmp .n::before{content:"✕" / "";font-size:19px;color:light-dark(#9aa0a6,#80868b)}
-.cmp .p::before{content:"";width:18px;height:18px;border-radius:50%;box-sizing:border-box;border:2px solid light-dark(#a05a00,#fdd663);background:linear-gradient(90deg,light-dark(#a05a00,#fdd663) 50%,transparent 50%)}
-.cmp .us.y::before{content:"✓" / "";display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:light-dark(#fff,#0f1115);font-size:17px}
-.cmp td span:not(.sr){display:block;margin-top:6px;font-size:14px;color:var(--muted)}
-.cmp .us span:not(.sr){color:var(--ink);font-weight:600}
+.vs{display:grid;gap:20px;margin-top:36px;align-items:start}
+@media(min-width:900px){.vs{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px}}
+.vs ul{list-style:none;margin:0;padding:0;display:grid}
+.vs-us{border:2px solid var(--blue);border-radius:22px;background:light-dark(#f3f7fe,#18243a);padding:24px}
+.vs-name{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:20px;font-weight:800;color:var(--blue)}
+.vs-name img{border-radius:9px}
+.vs-us ul{gap:14px}
+.vs-us li{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:600;line-height:1.3}
+.vs-us li::before{content:"✓" / "";flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:light-dark(#fff,#0f1115);font-size:15px;font-weight:800}
+.vs-them{padding:24px 0 0}
+.vs-them h3{margin:0 0 6px;font-size:17px;color:var(--muted);font-weight:600}
+.vs-them li{display:grid;grid-template-columns:28px 1fr;column-gap:12px;padding:14px 0;border-top:1px solid var(--line);color:var(--muted);line-height:1.45}
+.vs-them li:first-child{border-top:0}
+.vs-them li::before{content:"✕" / "";grid-row:1/span 2;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--key);color:var(--muted);font-size:13px;font-weight:800}
+.vs-them b{display:block;color:var(--ink);font-size:17px}
+@media(max-width:899px){.vs-them{padding:4px 0 0}}
 .cmpcta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:32px}
 .cmpcta .txt{font-weight:600}
-@media(max-width:600px){
-.cmp .lg{display:none}.cmp .sh{display:inline}
-.cmp tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.cmp thead td{display:none}
-.cmp thead th{font-size:13px;padding:10px 2px;border:0}
-.cmp thead .us{font-size:13px;padding-top:12px}
-.cmp thead .us img{width:26px;height:26px;margin-bottom:6px;border-radius:7px}
-.cmp tbody tr{grid-template-rows:auto auto}
-.cmp tbody th{grid-column:2/-1;grid-row:1;width:auto;border-top:1px solid var(--line);padding:14px 0 2px 12px;font-size:15px}
-.cmp td{grid-row:2;border:0;padding:8px 2px 14px}
-.cmp td.us{grid-column:1;grid-row:1/span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 4px}
-.cmp tbody tr:first-child th{border-top:0}
-.cmp tbody tr:last-child .us{border-bottom:2px solid var(--blue)}
-.cmp td span:not(.sr){font-size:13px}
-.cmp .us.y::before{width:28px;height:28px;font-size:16px}
-}
 .headrow{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start;justify-content:space-between}
 .headrow h2 .tk{white-space:nowrap}
 .headrow h2 .tk::after{content:"."}
@@ -426,16 +409,24 @@ details>p{background:var(--soft);border-radius:18px 18px 18px 6px;padding:12px 1
   <p class="eyebrow">Why Typeglot</p>
   <h2>You practise. They understand.</h2>
   <p class="lede">A normal keyboard gives you the practice. A translator gives them a message they can read. Typeglot does both.</p>
-  <div class="cmp">
-    <table role="table">
-      <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader" scope="col" class="us"><img src="img/icon-192.png" alt="" width="32" height="32" loading="lazy">Typeglot</th><th role="columnheader" scope="col"><span class="lg">Normal keyboard</span><span class="sh" aria-hidden="true">Keyboard</span></th><th role="columnheader" scope="col"><span class="lg">Translator or AI</span><span class="sh" aria-hidden="true">Translator</span></th><th role="columnheader" scope="col"><span class="lg">Language app</span><span class="sh" aria-hidden="true">Lang. app</span></th></tr></thead>
-      <tbody role="rowgroup">
-      <tr role="row"><th scope="row" role="rowheader">You write in <span aria-hidden="true"><span class="tk" data-k="name" data-fit>Spanish</span></span><span class="sr">the language you're learning</span></th><td role="cell" class="y us"><span class="sr">Yes</span></td><td role="cell" class="y"><span class="sr">Yes</span></td><td role="cell" class="n"><span>Writes it for you</span></td><td role="cell" class="p"><span>Only in lessons</span></td></tr>
-      <tr role="row"><th scope="row" role="rowheader">Your friends can read it</th><td role="cell" class="y us"><span class="sr">Yes</span></td><td role="cell" class="n"><span class="sr">No</span></td><td role="cell" class="y"><span class="sr">Yes</span></td><td role="cell" class="n"><span>Nothing is sent</span></td></tr>
-      <tr role="row"><th scope="row" role="rowheader">Points out your mistakes</th><td role="cell" class="y us"><span>And explains why</span></td><td role="cell" class="p"><span>Spelling only</span></td><td role="cell" class="n"><span class="sr">No</span></td><td role="cell" class="y"><span class="sr">Yes</span></td></tr>
-      <tr role="row"><th scope="row" role="rowheader">Works everywhere you type</th><td role="cell" class="y us"><span class="sr">Yes</span></td><td role="cell" class="y"><span class="sr">Yes</span></td><td role="cell" class="n"><span>Copy and paste</span></td><td role="cell" class="n"><span class="sr">No</span></td></tr>
-      </tbody>
-    </table>
+  <div class="vs">
+    <div class="vs-us">
+      <p class="vs-name"><img src="img/icon-192.png" alt="" width="32" height="32" loading="lazy">Typeglot</p>
+      <ul>
+        <li><span>You write in <span aria-hidden="true"><span class="tk" data-k="name" data-fit>Spanish</span></span><span class="sr">the language you're learning</span></span></li>
+        <li>Your friends can read it</li>
+        <li>It points out your mistakes, and why</li>
+        <li>It works everywhere you type</li>
+      </ul>
+    </div>
+    <div class="vs-them">
+      <h3>The alternatives each miss something</h3>
+      <ul>
+        <li><b>Normal keyboard</b><span>You practise, but your friends can't read it.</span></li>
+        <li><b>Translator or AI</b><span>They can read it, but it writes the <span aria-hidden="true"><span class="tk" data-k="name" data-fit>Spanish</span></span><span class="sr">the language you're learning</span> for you, and you copy and paste between apps.</span></li>
+        <li><b>Language app</b><span>You practise, but only in lessons, and nothing reaches your friends.</span></li>
+      </ul>
+    </div>
   </div>
   <div class="cmpcta"><a class="btn pri" href="#waitlist" data-p="android">Join the Android waitlist</a><a class="txt" href="#waitlist" data-p="iphone">or the iPhone waitlist</a></div>
 </div></section>
