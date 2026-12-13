@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Typeglot: translator keyboard for Android</title>
-<meta name="claude:search" content="The website for Typeglot, an Android translator keyboard that turns everyday chats into practice: you type in the language you're learning and the other person reads theirs. A bright blue app landing page with a demo video, example sentences that cycle through languages, a keyboard picker, privacy facts, plan prices, a waitlist sign-up for Android and iPhone, and an FAQ.">
-<meta name="description" content="A translator keyboard for Android that turns everyday chats into practice. Type in the language you're learning; they read yours. Translation runs on your phone. Join the waitlist.">
+<title>Typeglot: language immersion keyboard for Android</title>
+<meta name="claude:search" content="The website for Typeglot, an Android keyboard for language immersion: you write every message in the language you're learning and your friends read it in theirs, so you can practise daily even if no one you know speaks it. A bright blue app landing page with a looping hero video, a demo video, a why-not-just section, a spot-the-mistake game, a keyboard picker, privacy facts, plan prices, a waitlist sign-up for Android and iPhone, and an FAQ.">
+<meta name="description" content="Immerse yourself in the language you're learning, even if no one you know speaks it. Typeglot is an Android keyboard: you write every message in your new language and your friends read it in theirs. Join the waitlist.">
 <link rel="canonical" href="https://typeglot.app/">
 <meta name="theme-color" content="#1a73e8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Typeglot">
 <meta property="og:url" content="https://typeglot.app/">
-<meta property="og:title" content="Typeglot: every message is practice">
-<meta property="og:description" content="A translator keyboard for Android. Type in the language you're learning; they read yours. Translation runs on your phone.">
+<meta property="og:title" content="Typeglot: text your friends in the language you're learning">
+<meta property="og:description" content="Even if they don't speak it. You write in the language you're learning; they read it in theirs. Daily immersion, on Android.">
 <meta property="og:image" content="https://typeglot.app/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Typeglot","url":"https://typeglot.app/"},{"@context":"https://schema.org","@type":"MobileApplication","name":"Typeglot","alternateName":"Typeglot translator keyboard","url":"https://typeglot.app/","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","description":"A translator keyboard for Android that turns everyday chats into practice: type in the language you're learning and the other person reads theirs, with on-device translation.","image":"https://typeglot.app/img/icon-512.png","inLanguage":"en-GB"}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Typeglot","url":"https://typeglot.app/"},{"@context":"https://schema.org","@type":"MobileApplication","name":"Typeglot","alternateName":"Typeglot translator keyboard","url":"https://typeglot.app/","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","description":"An Android keyboard for language immersion: write every message in the language you're learning and your friends read it in theirs, with on-device translation.","image":"https://typeglot.app/img/icon-512.png","inLanguage":"en-GB"}]</script>
 <link rel="preload" as="image" href="media/hero-poster.webp" media="not all and (prefers-color-scheme: dark)" fetchpriority="high">
 <link rel="preload" as="image" href="media/hero-dark-poster.webp" media="(prefers-color-scheme: dark)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -81,13 +81,13 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .ctas{gap:12px}
 .final .ctas{justify-content:center}
 @media(max-width:560px){.ctas .btn{min-width:14em}}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
-.facts li{background:rgba(0,0,0,.2);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:500}
 .stage{position:relative;display:flex;justify-content:center;padding:8px 0}
 .stage .phone{position:relative;width:clamp(240px,22vw,290px)}
 @media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.facts.m{display:none}
-@media(max-width:899px){.copy .facts{display:none}.facts.m{display:flex;justify-content:center;margin:0 0 36px}}
+.mini{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px;counter-reset:m}
+.mini li{counter-increment:m;display:flex;align-items:center;gap:12px;font-size:clamp(17px,1.5vw,19px);font-weight:600;line-height:1.3}
+.mini li::before{content:counter(m);flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#0d2a52;font-size:15px;font-weight:800}
+@media(max-width:899px){.hero .stage{margin-bottom:36px}}
 
 /* phone frame */
 .phone{border-radius:40px;padding:9px;background:#15171b;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),inset 0 0 0 1.5px #3a3d44}
@@ -121,6 +121,11 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 @media(max-width:899px){.vcard{max-width:290px}.demo>div:last-child{display:contents}.demo .eyebrow{order:1;justify-self:start;margin-bottom:-18px}.demo h2{order:2;margin-bottom:-20px}.demo .lede{order:3;margin:0}.demo .vcard{order:4}.demo ol{order:5}}
 
 /* how */
+.whys{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}
+.whys li{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.whys .q{display:inline-block;margin:0 0 14px;padding:10px 16px;border-radius:18px 18px 18px 4px;background:var(--key);font-weight:700;line-height:1.35}
+.whys p{margin:0}
+.whys p:not(.q){color:var(--muted)}
 .headrow{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start;justify-content:space-between}
 .headrow h2 .tk{white-space:nowrap}
 .headrow h2 .tk::after{content:"."}
@@ -325,14 +330,18 @@ details>p{background:var(--soft);border-radius:18px 18px 18px 6px;padding:12px 1
 <div class="hellos" aria-hidden="true"><span class="d" lang="es" style="left:4%;top:5%;font-size:34px">Hola</span><span class="d" lang="ja" style="left:62%;top:4%;font-size:30px">こんにちは</span><span class="d" lang="ru" style="left:90%;top:30%;font-size:28px">Привет</span><span class="d" lang="ar" style="left:50%;top:24%;font-size:40px">مرحبا</span><span lang="el" style="left:6%;top:90%;font-size:30px">Γειά</span><span lang="ko" style="left:90%;top:70%;font-size:36px">안녕</span><span class="d" lang="it" style="left:94%;top:6%;font-size:24px">Ciao</span><span lang="hi" style="left:86%;top:90%;font-size:30px">नमस्ते</span><span class="d" lang="fr" style="left:90%;top:50%;font-size:26px">Bonjour</span><span class="d" lang="he" style="left:40%;top:93%;font-size:28px">שלום</span></div>
 <div class="wrap">
   <div class="copy">
-    <h1>Every message is <span class="hl">practice.</span></h1>
-    <p class="lede">Typeglot is a translator keyboard for Android. Type in the language you're learning; the person you're chatting with reads yours.</p>
+    <h1>Text your friends in <span class="hl">Spanish.</span></h1>
+    <p class="lede">Even if they don't speak it. It's daily immersion, with the people you already talk to.</p>
+    <ol class="mini">
+      <li>You write in Spanish</li>
+      <li>Typeglot checks it and translates it</li>
+      <li>Your friend reads English</li>
+    </ol>
     <div class="ctas">
       <a class="btn white" href="#waitlist" data-p="android">Join the Android waitlist</a>
       <a class="btn line" href="#waitlist" data-p="iphone">Join the iPhone waitlist</a>
     </div>
-    <p class="meta">Coming soon to Google Play. <a class="txt" href="#demo">Watch the demo</a></p>
-    <ul class="facts"><li>59 languages</li><li>Translation on your phone</li><li>No account</li></ul>
+    <p class="meta">A keyboard for Android, in 59 languages. Coming soon to Google Play. <a class="txt" href="#demo">Watch the demo</a></p>
   </div>
   <div class="stage">
     <div class="phone">
@@ -343,7 +352,6 @@ details>p{background:var(--soft);border-radius:18px 18px 18px 6px;padding:12px 1
       <button class="hpause" id="hpause" type="button" aria-pressed="false" aria-label="Pause animations"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg></button>
     </div>
   </div>
-  <ul class="facts m"><li>59 languages</li><li>Translation on your phone</li><li>No account</li></ul>
 </div></header>
 
 <main>
@@ -384,7 +392,17 @@ details>p{background:var(--soft);border-radius:18px 18px 18px 6px;padding:12px 1
   </ol>
 </div></section>
 
-<section class="band" id="features"><div class="wrap">
+<section class="band" id="why"><div class="wrap">
+  <p class="eyebrow">Why Typeglot</p>
+  <h2>Why not just…</h2>
+  <ul class="whys">
+    <li><p class="q">…type in Spanish on my normal keyboard?</p><p>Your friends wouldn't understand it. With Typeglot you still write in Spanish, and they get English.</p></li>
+    <li><p class="q">…use a translator app or AI?</p><p>They write the Spanish for you, so you don't learn much. Typeglot flips it: you do the writing, and it checks your Spanish and passes it on. It's built into your keyboard, so there's no copying between apps.</p></li>
+    <li><p class="q">…stick to a language app?</p><p>Keep it. Lessons fill ten minutes a day; Typeglot is where you use what you learn, in every text, email and search.</p></li>
+  </ul>
+</div></section>
+
+<section class="band soft" id="features"><div class="wrap">
   <p class="eyebrow">Features</p>
   <h2>Built for practice, not just translation.</h2>
   <div class="feats">
