@@ -179,8 +179,13 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .wl input[type=email]:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .wl button{flex:none;min-height:52px}
 .wl .hint{font-size:15px;margin:12px 0 0}
-.wl .gm{font-size:15px;margin:12px 0 0;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.16)}
+.wl .gm{order:2;flex:1 1 100%;display:flex;gap:12px;align-items:flex-start;margin:2px 0 4px;padding:14px 16px;border-radius:14px;background:#fde293;color:#3d2c00;font-size:15px;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .wl .gm[hidden]{display:none}
+.wl .gm::before{content:"!";flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#3d2c00;color:#fde293;font-weight:800;font-size:15px;margin-top:1px}
+.wl .gm b{display:block;font-size:16px}
+.wl .row input{order:1}.wl .row button{order:3}
+.wl input[type=email].warn{box-shadow:0 0 0 3px #fde293}
+@media(prefers-reduced-motion:no-preference){.wl .gm:not([hidden]){animation:gmIn .25s ease-out}@keyframes gmIn{from{opacity:0;transform:translateY(-6px)}}}
 .wl .fine{font-size:14px;margin:16px 0 0;color:rgba(255,255,255,.85)}
 .wl .done{font-weight:600;font-size:18px;margin:20px 0 0}
 .wl .done:empty{display:none}
@@ -342,9 +347,9 @@ footer p{max-width:none}
       <label class="em hide" for="wl-email">Email address</label>
       <div class="row hide">
         <input type="email" id="wl-email" name="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="wl-hint wl-fine">
+        <p class="gm" id="wl-gm" role="status" hidden><span><b>Is this your Google Play email?</b>Testing invites only reach the email on your Google account. If this is it, you're all set.</span></p>
         <button class="btn white" type="submit">Join the waitlist</button>
       </div>
-      <p class="gm hide" id="wl-gm" role="status" hidden>Is this the email you use on Google Play? Testing invites only reach that address. If it is, you're all set.</p>
       <input type="hidden" name="embed" value="1">
       <input type="hidden" name="utm_source" value="typeglot.app">
       <input type="hidden" name="utm_medium" value="waitlist">
@@ -491,9 +496,12 @@ const wl=document.getElementById("wl"),em=document.getElementById("wl-email"),hi
 const phone=document.getElementById("wl-phone");
 const gm=document.getElementById("wl-gm");
 /* Android testers need their Google Play email; any address can be a Google account, so this only asks, never blocks */
-const checkGm=()=>{const v=em.value.trim().toLowerCase(),d=v.split("@")[1]||"";gm.hidden=!(phone.value==="android"&&em.checkValidity()&&v&&!/^(gmail|googlemail)\.com$/.test(d))};
+const checkGm=()=>{const v=em.value.trim().toLowerCase(),m=/^[^@\s]+@([^@\s]+\.[a-z]{2,})$/.exec(v);const show=!!(phone.value==="android"&&m&&!/^(gmail|googlemail)\.com$/.test(m[1]));gm.hidden=!show;em.classList.toggle("warn",show)};
+let gmT;
 const choose=v=>{const r=wl.querySelector(`input[name=utm_campaign][value=${v}]`);if(r)r.checked=true;phone.value=v;hint.textContent=hint.dataset[v];checkGm()};
-em.addEventListener("blur",checkGm);em.addEventListener("input",()=>{if(!gm.hidden)checkGm()});
+/* check as they type: straight away once shown, after a short pause otherwise so half-typed domains don't flash it */
+em.addEventListener("input",()=>{clearTimeout(gmT);if(!gm.hidden)checkGm();else gmT=setTimeout(checkGm,600)});
+em.addEventListener("blur",checkGm);
 wl.addEventListener("change",e=>{if(e.target.name==="utm_campaign")choose(e.target.value)});
 document.querySelectorAll("a[data-p]").forEach(a=>a.addEventListener("click",()=>{choose(a.dataset.p);setTimeout(()=>em.focus({preventScroll:true}),400)}));
 wl.addEventListener("submit",async e=>{
