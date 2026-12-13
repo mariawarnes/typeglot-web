@@ -360,12 +360,12 @@ details>p{background:var(--soft);border-radius:18px 18px 18px 6px;padding:12px 1
 <div class="hellos" aria-hidden="true"><span class="d" lang="es" style="left:4%;top:5%;font-size:34px">Hola</span><span class="d" lang="ja" style="left:62%;top:4%;font-size:30px">こんにちは</span><span class="d" lang="ru" style="left:90%;top:30%;font-size:28px">Привет</span><span class="d" lang="ar" style="left:50%;top:24%;font-size:40px">مرحبا</span><span lang="el" style="left:6%;top:90%;font-size:30px">Γειά</span><span lang="ko" style="left:90%;top:70%;font-size:36px">안녕</span><span class="d" lang="it" style="left:94%;top:6%;font-size:24px">Ciao</span><span lang="hi" style="left:86%;top:90%;font-size:30px">नमस्ते</span><span class="d" lang="fr" style="left:90%;top:50%;font-size:26px">Bonjour</span><span class="d" lang="he" style="left:40%;top:93%;font-size:28px">שלום</span></div>
 <div class="wrap">
   <div class="copy">
-    <h1>Message your English friends in <span class="hl">Spanish.</span></h1>
+    <h1>Message your English friends in <span class="hl" aria-hidden="true"><span class="tk" data-k="name" data-fit>Spanish</span>.</span><span class="sr">the language you're learning.</span></h1>
     <p class="lede">It works everywhere you type, from chats and email to search, so your whole day becomes immersion.</p>
     <ol class="mini">
-      <li>You write in Spanish, in any app</li>
-      <li>Typeglot checks it and translates it</li>
-      <li>Your friend receives English</li>
+      <li><span>You write in <span aria-hidden="true"><span class="tk" data-k="name" data-fit>Spanish</span></span><span class="sr">the language you're learning</span>, in any app</span></li>
+      <li><span>Typeglot checks it and translates it</span></li>
+      <li><span>Your friend receives English</span></li>
     </ol>
     <div class="ctas">
       <a class="btn white" href="#waitlist" data-p="android">Join the Android waitlist</a>
@@ -430,7 +430,7 @@ details>p{background:var(--soft);border-radius:18px 18px 18px 6px;padding:12px 1
     <table role="table">
       <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader" scope="col" class="us"><img src="img/icon-192.png" alt="" width="32" height="32" loading="lazy">Typeglot</th><th role="columnheader" scope="col"><span class="lg">Normal keyboard</span><span class="sh" aria-hidden="true">Keyboard</span></th><th role="columnheader" scope="col"><span class="lg">Translator or AI</span><span class="sh" aria-hidden="true">Translator</span></th><th role="columnheader" scope="col"><span class="lg">Language app</span><span class="sh" aria-hidden="true">Lang. app</span></th></tr></thead>
       <tbody role="rowgroup">
-      <tr role="row"><th scope="row" role="rowheader">You write in Spanish</th><td role="cell" class="y us"><span class="sr">Yes</span></td><td role="cell" class="y"><span class="sr">Yes</span></td><td role="cell" class="n"><span>Writes it for you</span></td><td role="cell" class="p"><span>Only in lessons</span></td></tr>
+      <tr role="row"><th scope="row" role="rowheader">You write in <span aria-hidden="true"><span class="tk" data-k="name" data-fit>Spanish</span></span><span class="sr">the language you're learning</span></th><td role="cell" class="y us"><span class="sr">Yes</span></td><td role="cell" class="y"><span class="sr">Yes</span></td><td role="cell" class="n"><span>Writes it for you</span></td><td role="cell" class="p"><span>Only in lessons</span></td></tr>
       <tr role="row"><th scope="row" role="rowheader">Your friends can read it</th><td role="cell" class="y us"><span class="sr">Yes</span></td><td role="cell" class="n"><span class="sr">No</span></td><td role="cell" class="y"><span class="sr">Yes</span></td><td role="cell" class="n"><span>Nothing is sent</span></td></tr>
       <tr role="row"><th scope="row" role="rowheader">Points out your mistakes</th><td role="cell" class="y us"><span>And explains why</span></td><td role="cell" class="p"><span>Spelling only</span></td><td role="cell" class="n"><span class="sr">No</span></td><td role="cell" class="y"><span class="sr">Yes</span></td></tr>
       <tr role="row"><th scope="row" role="rowheader">Works everywhere you type</th><td role="cell" class="y us"><span class="sr">Yes</span></td><td role="cell" class="y"><span class="sr">Yes</span></td><td role="cell" class="n"><span>Copy and paste</span></td><td role="cell" class="n"><span class="sr">No</span></td></tr>
@@ -605,7 +605,11 @@ const tks=[...document.querySelectorAll(".tk")];
 /* reserve the widest value so nothing around it moves */
 /* the keyboard-bar example wraps on small screens: reserve its tallest version */
 tks.forEach(el=>{const m=el.closest(".txt");if(!m)return;const o=el.textContent;let h=0;T.forEach(t=>{el.textContent=val(el.dataset.k,t);h=Math.max(h,el.getBoundingClientRect().height)});el.textContent=o;m.style.minHeight=Math.ceil(h)+"px"});
-tks.forEach(el=>{if(el.closest(".mk"))return;const o=el.textContent;let w=0;T.forEach(t=>{el.textContent=val(el.dataset.k,t);w=Math.max(w,el.getBoundingClientRect().width)});el.textContent=o;el.style.minWidth=Math.ceil(w)+"px"});
+/* language names inside running text keep their natural width; their block reserves its tallest version so nothing below moves */
+const fits=tks.filter(el=>"fit" in el.dataset);
+function reserveFit(){fits.forEach(el=>{const box=el.closest("h1,li,th");box.style.minHeight="";const o=el.textContent;let h=0;T.forEach(t=>{el.textContent=val(el.dataset.k,t);h=Math.max(h,box.getBoundingClientRect().height)});el.textContent=o;box.style.minHeight=Math.ceil(h)+"px"})}
+reserveFit();let rfT;addEventListener("resize",()=>{clearTimeout(rfT);rfT=setTimeout(reserveFit,200)});
+tks.forEach(el=>{if(el.closest(".mk")||"fit" in el.dataset)return;const o=el.textContent;let w=0;T.forEach(t=>{el.textContent=val(el.dataset.k,t);w=Math.max(w,el.getBoundingClientRect().width)});el.textContent=o;el.style.minWidth=Math.ceil(w)+"px"});
 const seen=new Set();
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)));
 tks.forEach(el=>io.observe(el));io.observe(tabs);
