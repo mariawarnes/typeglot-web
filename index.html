@@ -61,12 +61,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible,video:focus-visible{o
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:var(--hero);color:var(--on-hero);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-top:env(safe-area-inset-top,0px)}
 nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
-.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;color:inherit;text-decoration:none;font-weight:800;font-size:19px;margin-right:auto}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;white-space:nowrap;color:inherit;text-decoration:none;font-weight:800;font-size:19px;margin-right:auto}
 .brand img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
 nav .links{display:flex;gap:22px}
 nav .links a{color:inherit;text-decoration:none;font-weight:600;font-size:16px}
 nav .links a:hover{text-decoration:underline}
-nav .btn{min-height:40px;padding:0 18px;font-size:15px}
+nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 @media(max-width:820px){nav .links{display:none}}
 @media(max-width:380px){.brand{font-size:17px}nav .btn{padding:0 14px}}
 
@@ -85,6 +85,8 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .stage{position:relative;display:flex;justify-content:center;padding:8px 0}
 .stage .phone{position:relative;width:clamp(240px,22vw,290px)}
 @media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.facts.m{display:none}
+@media(max-width:899px){.copy .facts{display:none}.facts.m{display:flex;justify-content:center;margin:0 0 36px}}
 
 /* phone frame */
 .phone{border-radius:40px;padding:9px;background:#15171b;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),inset 0 0 0 1.5px #3a3d44}
@@ -98,6 +100,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 @media(prefers-reduced-motion:no-preference){.paused .say{animation:sayIn .3s ease-out both}.paused .say.b{animation-delay:.12s}@keyframes sayIn{from{opacity:0;transform:translateY(8px)}}}
 .hpause{position:absolute;right:-56px;bottom:24px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.28);color:#fff;display:grid;place-items:center;cursor:pointer}
 .hpause:hover{background:rgba(0,0,0,.4)}
+@media(max-width:420px){.hpause{right:-18px;top:20px;bottom:auto;background:#0d2a52}.hpause:hover{background:#15171b}}
 .hpause svg{width:14px;height:14px;fill:currentColor}
 
 /* cycling words */
@@ -114,11 +117,14 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .demo ol{padding-left:22px;margin:0 0 20px;color:var(--muted)}
 .demo ol li{margin-bottom:6px}
 @media(min-width:900px){.demo{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}}
-@media(max-width:899px){.demo>div:last-child{display:contents}.demo .eyebrow{order:1;justify-self:start;margin-bottom:-18px}.demo h2{order:2;margin-bottom:-20px}.demo .lede{order:3;margin:0}.demo .vcard{order:4}.demo ol{order:5}}
+@media(max-width:899px){.vcard{max-width:290px}.demo>div:last-child{display:contents}.demo .eyebrow{order:1;justify-self:start;margin-bottom:-18px}.demo h2{order:2;margin-bottom:-20px}.demo .lede{order:3;margin:0}.demo .vcard{order:4}.demo ol{order:5}}
 
 /* how */
 .headrow{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start;justify-content:space-between}
 .headrow h2 .tk{white-space:nowrap}
+.headrow h2 .tk::after{content:"."}
+@media(max-width:899px){#how .wrap{position:relative}#how .pause{position:absolute;top:-6px;right:0}}
+@media(max-width:359px){#how .pause{width:44px;padding:0;justify-content:center}#how .pause span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;margin:32px 0 0;padding:0;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);color:light-dark(#fff,#0f1115);font-weight:800;margin-bottom:16px}
@@ -133,8 +139,8 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .strip .pill{font-size:12px;flex:none}
 .strip .pill b{min-width:2.6em;padding:1px 6px}
 .strip .pill i{padding-right:6px}
-.strip .txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden}
-.strip .txt::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--blue);vertical-align:-.2em;margin-left:1px}
+.strip .txt{flex:1;min-width:0;display:flex;align-items:center;line-height:1.3}
+.strip .txt .tk::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--blue);vertical-align:-.2em;margin-left:1px}
 .strip svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round}
 .msg{display:flex;align-items:center;gap:8px}
 .msg span{flex:1;background:light-dark(#fff,#2a303b);border-radius:999px;padding:10px 14px;text-decoration:underline;text-underline-offset:3px}
@@ -172,6 +178,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .pgrid div{background:light-dark(#20242b,#262c38);padding:24px}
 .pgrid h3{color:#a8c7fa}
 .pgrid p{color:#d0d5dc;font-size:16px;margin:0}
+@media(max-width:560px){.pgrid{gap:0;background:light-dark(#20242b,#262c38)}.pgrid div{background:none;padding:16px 20px;border-top:1px solid rgba(255,255,255,.1)}.pgrid div:first-child{border-top:0}.pgrid h3{font-size:17px;margin:0 0 4px}.pgrid h3::before{content:"✓";margin-right:8px}.pgrid p{font-size:15px}}
 .fine{margin-top:28px;border-left:4px solid #a8c7fa;padding:4px 0 4px 18px;color:#d0d5dc;font-size:16px}
 .fine p{max-width:80ch}
 
@@ -205,6 +212,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .wl input[type=email]{flex:1 1 220px;min-height:52px;border:0;border-radius:999px;padding:0 20px;font:inherit;font-size:17px;color:#15181d;background:#fff}
 .wl input[type=email]:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .wl button{flex:none;min-height:52px}
+@media(max-width:560px){.wl button[type=submit]{flex:1 1 100%}}
 .wl .hint{font-size:15px;margin:14px 0 0;color:rgba(255,255,255,.92)}
 .wl .field{position:relative;flex:1 1 220px;display:flex}
 .wl .field input{flex:1;min-width:0}
@@ -245,7 +253,8 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:20px;font-w
 footer p{max-width:none}
 footer .ftop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.18)}
 footer .ftop .links{margin:0}
-.fbrand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+footer .ftop .links a{display:inline-block;padding:10px 0}
+.fbrand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:800;font-size:20px;text-decoration:none}
 .fbrand img{border-radius:9px}
 footer .credits{font-size:13px;color:rgba(255,255,255,.75)}
 
@@ -268,7 +277,7 @@ details>p{background:var(--soft);border-radius:18px 18px 18px 6px;padding:12px 1
 .hellos span{position:absolute;color:#fff;opacity:.13;font-weight:800;white-space:nowrap;line-height:1}
 @media(prefers-reduced-motion:no-preference){.hellos span{animation:drift 9s ease-in-out infinite alternate}.hellos span:nth-child(2n){animation-duration:12s;animation-direction:alternate-reverse}.hellos span:nth-child(3n){animation-duration:15s}
 @keyframes drift{from{transform:translateY(-8px) rotate(-2deg)}to{transform:translateY(8px) rotate(2deg)}}}
-@media(max-width:899px){.hellos .d{display:none}}
+@media(max-width:899px){.hellos{display:none}}
 .hellos span{transform-origin:center}
 .paused .hellos span,.paused .hl::after{animation-play-state:paused}
 /* 6. small touches */
@@ -288,7 +297,7 @@ details>p{background:var(--soft);border-radius:18px 18px 18px 6px;padding:12px 1
 .game .gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 6px;font-size:14px;color:var(--muted)}
 .game .gh b{color:var(--ink);font-size:15px}
 .game .ex{display:flex;flex-wrap:wrap;gap:4px 6px;margin:8px 0 10px}
-.game .w{font:inherit;font-size:24px;font-weight:600;color:var(--ink);background:none;border:0;border-radius:8px;padding:2px 4px;margin:0;cursor:pointer;text-underline-offset:6px}
+.game .w{font:inherit;font-size:24px;font-weight:600;color:var(--ink);background:none;border:0;border-radius:8px;padding:2px 4px;margin:0;cursor:pointer;text-underline-offset:6px;min-height:44px;min-width:44px}
 .game .w:hover{background:var(--soft)}
 .game .w.no{color:var(--muted)}
 .game .w.hit-g{text-decoration:underline wavy var(--blue);text-decoration-thickness:2px}
@@ -296,7 +305,7 @@ details>p{background:var(--soft);border-radius:18px 18px 18px 6px;padding:12px 1
 .game .w.fixed{background:var(--sun);color:#3d2c00;text-decoration:none}
 .game .why{background:var(--soft);border-radius:16px 16px 16px 5px;padding:10px 14px;margin:0 0 10px;font-size:16px}
 .game .why[hidden],.game .gbtn[hidden]{display:none}
-.game .gbtn{font:inherit;font-size:15px;font-weight:600;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--blue);color:light-dark(#fff,#0f1115);cursor:pointer;margin-right:8px}
+.game .gbtn{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--blue);color:light-dark(#fff,#0f1115);cursor:pointer;margin-right:8px}
 .game .gbtn.ghost{background:none;color:var(--blue);padding:0 6px}
 .game .gs{font-size:15px;margin:8px 0 0}
 .game .gs:empty{display:none}
@@ -332,6 +341,7 @@ details>p{background:var(--soft);border-radius:18px 18px 18px 6px;padding:12px 1
       <button class="hpause" id="hpause" type="button" aria-pressed="false" aria-label="Pause animations"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg></button>
     </div>
   </div>
+  <ul class="facts m"><li>59 languages</li><li>Translation on your phone</li><li>No account</li></ul>
 </div></header>
 
 <main>
@@ -364,7 +374,7 @@ details>p{background:var(--soft);border-radius:18px 18px 18px 6px;padding:12px 1
   <p class="lede">Works in any app with a text box: chats, email, search.</p>
   <ol class="steps">
     <li><h3>Type in the language you're learning</h3><p>Typeglot's bar sits above the keys and shows what you write, with mistakes underlined.</p>
-      <div class="mk kbd" aria-hidden="true"><div class="strip"><span class="pill"><b><span class="tk" data-k="code">ES</span></b><i>EN</i></span><span class="txt tk" data-k="say" lang="es">¡Sí! Me encantaría ir</span><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></div><div class="keys"><i>q</i><i>w</i><i>e</i><i>r</i><i>t</i><i>y</i><i>u</i><i>i</i><i>o</i><i>p</i></div></div></li>
+      <div class="mk kbd" aria-hidden="true"><div class="strip"><span class="pill"><b><span class="tk" data-k="code">ES</span></b><i>EN</i></span><span class="txt"><span class="tk" data-k="say" lang="es">¡Sí! Me encantaría ir</span></span><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></div><div class="keys"><i>q</i><i>w</i><i>e</i><i>r</i><i>t</i><i>y</i><i>u</i><i>i</i><i>o</i><i>p</i></div></div></li>
     <li><h3>The message box gets your own language</h3><p>The translation appears in the app's own message box, live as you type.</p>
       <div class="mk" aria-hidden="true"><div class="msg"><span>Yes! I would love to go</span><b><svg viewBox="0 0 16 16"><path d="M2 2l13 6-13 6 2-6z"/></svg></b></div></div></li>
     <li><h3>Tap <span class="ck" aria-hidden="true">✓</span><span class="sr">the tick key</span>, then send as normal</h3><p>You get the practice; they get a normal message. Works best once you can write simple sentences (about A2).</p>
@@ -473,7 +483,7 @@ details>p{background:var(--soft);border-radius:18px 18px 18px 6px;padding:12px 1
 </div></section>
 
 <section class="band final onblue">
-<div class="hellos" aria-hidden="true"><span class="d" lang="pt" style="left:6%;top:22%;font-size:32px">Olá</span><span class="d" lang="de" style="left:84%;top:16%;font-size:30px">Hallo</span><span class="d" lang="zh" style="left:8%;top:84%;font-size:34px">你好</span><span class="d" lang="tr" style="left:74%;top:80%;font-size:26px">Merhaba</span><span lang="th" style="left:46%;top:6%;font-size:28px">สวัสดี</span><span class="d" lang="ka" style="left:86%;top:56%;font-size:22px">გამარჯობა</span></div>
+<div class="hellos" aria-hidden="true"><span class="d" lang="pt" style="left:6%;top:22%;font-size:32px">Olá</span><span class="d" lang="de" style="left:84%;top:16%;font-size:30px">Hallo</span><span class="d" lang="zh" style="left:8%;top:84%;font-size:34px">你好</span><span class="d" lang="tr" style="left:74%;top:80%;font-size:26px">Merhaba</span><span class="d" lang="th" style="left:46%;top:6%;font-size:28px">สวัสดี</span><span class="d" lang="ka" style="left:86%;top:56%;font-size:22px">გამარჯობა</span></div>
 <div class="wrap">
   <h2>Every message is <span class="hl">practice.</span></h2>
   <p class="lede" style="color:rgba(255,255,255,.92)">Coming to Google Play. Join the waitlist to try it first.</p>
@@ -535,6 +545,8 @@ const T=[
 const val=(k,t)=>k==="name"?t.n:k==="code"?t.c.toUpperCase():t.say;
 const tks=[...document.querySelectorAll(".tk")];
 /* reserve the widest value so nothing around it moves */
+/* the keyboard-bar example wraps on small screens: reserve its tallest version */
+tks.forEach(el=>{const m=el.closest(".txt");if(!m)return;const o=el.textContent;let h=0;T.forEach(t=>{el.textContent=val(el.dataset.k,t);h=Math.max(h,el.getBoundingClientRect().height)});el.textContent=o;m.style.minHeight=Math.ceil(h)+"px"});
 tks.forEach(el=>{if(el.closest(".mk"))return;const o=el.textContent;let w=0;T.forEach(t=>{el.textContent=val(el.dataset.k,t);w=Math.max(w,el.getBoundingClientRect().width)});el.textContent=o;el.style.minWidth=Math.ceil(w)+"px"});
 const seen=new Set();
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)));
