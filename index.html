@@ -32,7 +32,7 @@
   --blue:light-dark(#1967d2,#8ab4f8);--hero:light-dark(#1a73e8,#0d2a52);--on-hero:#ffffff;
   --red:light-dark(#d93025,#f28b82);--key:light-dark(#e8eaed,#202124)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-@supports not (color:light-dark(#000,#fff)){:root{color-scheme:light;--bg:#fff;--ink:#15181d;--muted:#555c66;--line:#e1e4ea;--soft:#f1f5fd;--card:#fff;--blue:#1967d2;--hero:#1a73e8;--red:#d93025;--key:#e8eaed}.btn.pri,.steps li::before,.pill b,.tabs button[aria-selected=true],.plan .tag{color:#fff}.bar.out{background:#d3e3fd}.priv{background:#15181d}footer{background:#0d2a52}}
+@supports not (color:light-dark(#000,#fff)){:root{color-scheme:light;--bg:#fff;--ink:#15181d;--muted:#555c66;--line:#e1e4ea;--soft:#f1f5fd;--card:#fff;--blue:#1967d2;--hero:#1a73e8;--red:#d93025;--key:#e8eaed}.btn.pri,.steps li::before,.pill b,.tabs button[aria-selected=true],.plan .tag{color:#fff}.priv{background:#15181d}footer{background:#0d2a52}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -116,12 +116,28 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;margin:32px 0 0;padding:0;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);color:light-dark(#fff,#0f1115);font-weight:800;margin-bottom:16px}
-.bar{border-radius:14px;padding:10px 14px;background:var(--key);margin-top:14px;font-size:16px;min-height:3.6em}
-.bar.out{background:light-dark(#d3e3fd,#1f3a63)}
-.bar .tk{display:block}
-.bar.sent{background:var(--blue);color:light-dark(#fff,#0f1115);margin-left:auto;width:fit-content;max-width:100%;border-radius:16px 16px 4px 16px}
-.bar.sent span{color:light-dark(rgba(255,255,255,.85),rgba(15,17,21,.75));text-align:right}
-.bar span{font-size:13px;color:var(--muted);display:block}
+.steps li{display:flex;flex-direction:column}
+.steps li p{margin-bottom:18px}
+.mk{margin-top:auto;border-radius:16px;background:light-dark(#e9eef7,#12161c);padding:12px;font-size:15px;overflow:hidden}
+.mk.kbd{background:light-dark(#dfe2e6,#202328)}
+.keys{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:8px 0 -24px}
+.keys i{font-style:normal;background:light-dark(#fff,#3a3f47);border-radius:6px;height:38px;padding-top:6px;text-align:center;font-size:14px;box-shadow:0 1px 0 light-dark(#c4c7cc,#1a1d22)}
+
+.strip{display:flex;align-items:center;gap:8px;background:light-dark(#f1f3f4,#2a2e35);border-radius:12px;padding:8px 10px;min-height:46px}
+.strip .pill{font-size:12px;flex:none}
+.strip .pill b{min-width:2.6em;padding:1px 6px}
+.strip .pill i{padding-right:6px}
+.strip .txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden}
+.strip .txt::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--blue);vertical-align:-.2em;margin-left:1px}
+.strip svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round}
+.msg{display:flex;align-items:center;gap:8px}
+.msg span{flex:1;background:light-dark(#fff,#2a303b);border-radius:999px;padding:10px 14px;text-decoration:underline;text-underline-offset:3px}
+.msg b{flex:none;width:40px;height:40px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.msg b svg{width:16px;height:16px;fill:light-dark(#fff,#0f1115)}
+.chat p{margin:0;padding:8px 12px;border-radius:16px;max-width:88%;width:fit-content;line-height:1.35}
+.chat .them{background:light-dark(#fff,#2a303b)}
+.chat .me{background:light-dark(#d3e3fd,#1f3a63);margin:8px 0 0 auto}
+.ck{display:inline-grid;place-items:center;width:1.5em;height:1.3em;border-radius:6px;background:var(--blue);color:light-dark(#fff,#0f1115);font-size:.85em;vertical-align:.08em}
 
 /* features */
 .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px;margin-top:32px}
@@ -343,12 +359,12 @@ details>p{background:var(--soft);border-radius:18px 18px 18px 6px;padding:12px 1
   </div>
   <p class="lede">Works in any app with a text box: chats, email, search.</p>
   <ol class="steps">
-    <li><h3>Type in the language you're learning</h3><p>A bar above the keys shows what you wrote, with mistakes underlined.</p>
-      <div class="bar" aria-hidden="true"><span class="tk" data-k="say" lang="es">¡Sí! Me encantaría ir</span><span>the bar above the keys</span></div></li>
-    <li><h3>The message box gets your own language</h3><p>The message box receives the translation, live as you type.</p>
-      <div class="bar out"><u>Yes! I would love to go</u><span>the message box</span></div></li>
-    <li><h3>Press ✓ and send as normal</h3><p>You practised; they read it in their language. Works best once you can write simple sentences (about A2).</p>
-      <div class="bar sent" aria-hidden="true">Yes! I would love to go<span>sent ✓</span></div></li>
+    <li><h3>Type in the language you're learning</h3><p>Typeglot's bar sits above the keys and shows what you write, with mistakes underlined.</p>
+      <div class="mk kbd" aria-hidden="true"><div class="strip"><span class="pill"><b><span class="tk" data-k="code">ES</span></b><i>EN</i></span><span class="txt tk" data-k="say" lang="es">¡Sí! Me encantaría ir</span><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></div><div class="keys"><i>q</i><i>w</i><i>e</i><i>r</i><i>t</i><i>y</i><i>u</i><i>i</i><i>o</i><i>p</i></div></div></li>
+    <li><h3>The message box gets your own language</h3><p>The translation appears in the app's own message box, live as you type.</p>
+      <div class="mk" aria-hidden="true"><div class="msg"><span>Yes! I would love to go</span><b><svg viewBox="0 0 16 16"><path d="M2 2l13 6-13 6 2-6z"/></svg></b></div></div></li>
+    <li><h3>Tap <span class="ck" aria-hidden="true">✓</span><span class="sr">the tick key</span>, then send as normal</h3><p>You get the practice; they get a normal message. Works best once you can write simple sentences (about A2).</p>
+      <div class="mk chat" aria-hidden="true"><p class="them">Cinema on Saturday?</p><p class="me">Yes! I would love to go</p></div></li>
   </ol>
 </div></section>
 
@@ -515,7 +531,7 @@ const T=[
 const val=(k,t)=>k==="name"?t.n:k==="code"?t.c.toUpperCase():t.say;
 const tks=[...document.querySelectorAll(".tk")];
 /* reserve the widest value so nothing around it moves */
-tks.forEach(el=>{if(el.closest(".bar"))return;const o=el.textContent;let w=0;T.forEach(t=>{el.textContent=val(el.dataset.k,t);w=Math.max(w,el.getBoundingClientRect().width)});el.textContent=o;el.style.minWidth=Math.ceil(w)+"px"});
+tks.forEach(el=>{if(el.closest(".mk"))return;const o=el.textContent;let w=0;T.forEach(t=>{el.textContent=val(el.dataset.k,t);w=Math.max(w,el.getBoundingClientRect().width)});el.textContent=o;el.style.minWidth=Math.ceil(w)+"px"});
 const seen=new Set();
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)));
 tks.forEach(el=>io.observe(el));io.observe(tabs);
