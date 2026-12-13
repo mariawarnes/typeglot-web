@@ -178,7 +178,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .wl input[type=email]{flex:1 1 220px;min-height:52px;border:0;border-radius:999px;padding:0 20px;font:inherit;font-size:17px;color:#15181d;background:#fff}
 .wl input[type=email]:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .wl button{flex:none;min-height:52px}
-.wl .hint{font-size:15px;margin:12px 0 0}
+.wl .hint{font-size:15px;margin:14px 0 0;color:rgba(255,255,255,.92)}
 .wl .field{position:relative;flex:1 1 220px;display:flex}
 .wl .field input{flex:1;min-width:0}
 .wl .gm{position:absolute;left:4px;bottom:calc(100% + 14px);z-index:5;width:min(330px,calc(100% - 8px));margin:0;padding:12px 40px 12px 16px;border-radius:18px 18px 18px 6px;background:#fff;color:#15181d;font-size:15px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.28);transform-origin:20px 100%}
@@ -189,7 +189,6 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .wl .gm .x:hover{background:#f1f3f4}
 .wl .gm .x:focus-visible{outline:2px solid #1967d2;outline-offset:1px}
 @media(prefers-reduced-motion:no-preference){.wl .gm:not([hidden]){animation:gmIn .22s cubic-bezier(.2,.9,.3,1.3)}@keyframes gmIn{from{opacity:0;transform:scale(.85) translateY(6px)}}}
-.wl .fine{font-size:14px;margin:16px 0 0;color:rgba(255,255,255,.85)}
 .wl .done{font-weight:600;font-size:18px;margin:20px 0 0}
 .wl .done:empty{display:none}
 .wl.sent .hide{display:none}
@@ -339,7 +338,7 @@ footer p{max-width:none}
 <section class="band soft" id="waitlist"><div class="wrap dl">
   <div class="dlcard onblue">
     <img class="ic" src="img/icon-192.png" alt="" width="64" height="64">
-    <h2>Be first to try Typeglot.</h2>
+    <h2>Be the first to try Typeglot.</h2>
     <p>Typeglot is getting ready for Google Play. Join the waitlist and I'll email you when you can get it.</p>
     <form class="wl" id="wl" action="https://buttondown.com/api/emails/embed-subscribe/typeglot" method="post">
       <fieldset class="hide">
@@ -350,7 +349,7 @@ footer p{max-width:none}
       <label class="em hide" for="wl-email">Email address</label>
       <div class="row hide">
         <div class="field">
-          <input type="email" id="wl-email" name="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="wl-hint wl-fine">
+          <input type="email" id="wl-email" name="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="wl-hint">
           <div class="gm" id="wl-gm" role="status" hidden><b>Is this your Google email?</b>Testing invites only reach the email on your Google account. If this is it, you're all set.<button type="button" class="x" id="wl-gm-x" aria-label="Close">×</button></div>
         </div>
         <button class="btn white" type="submit">Join the waitlist</button>
@@ -359,8 +358,7 @@ footer p{max-width:none}
       <input type="hidden" name="utm_source" value="typeglot.app">
       <input type="hidden" name="utm_medium" value="waitlist">
       <input type="hidden" name="metadata__phone" id="wl-phone" value="android">
-      <p class="hint hide" id="wl-hint" data-android="Android: help test it on Google Play before launch, free while you test. Use your Google account's email." data-iphone="iPhone: there's no iPhone version yet. When it happens, you'll be the first to know.">Android: help test it on Google Play before launch, free while you test. Use your Google account's email.</p>
-      <p class="fine hide" id="wl-fine">I'll send a confirmation email, then only testing and launch news. Unsubscribe from any email. <a href="/privacy#waitlist">How I handle your email</a></p>
+      <p class="hint hide" id="wl-hint"><span id="wl-hint-p" data-android="Android testers get free early access on Google Play." data-iphone="No iPhone version yet. When it happens, you'll be the first to know.">Android testers get free early access on Google Play.</span> No spam. Unsubscribe any time. <a href="/privacy#waitlist">How I handle your email</a></p>
       <p class="done" id="wl-done" role="status" tabindex="-1"></p>
     </form>
   </div>
@@ -497,7 +495,7 @@ new IntersectionObserver(([e])=>{pastHero=!e.isIntersecting;upd()}).observe(hero
 new IntersectionObserver(([e])=>{atDl=e.isIntersecting;upd()}).observe(dl);
 
 /* waitlist: buttons pick the phone, the form signs up without leaving the page */
-const wl=document.getElementById("wl"),em=document.getElementById("wl-email"),hint=document.getElementById("wl-hint"),done=document.getElementById("wl-done");
+const wl=document.getElementById("wl"),em=document.getElementById("wl-email"),hint=document.getElementById("wl-hint-p"),done=document.getElementById("wl-done");
 const phone=document.getElementById("wl-phone");
 const gm=document.getElementById("wl-gm");
 /* Android testers need their Google Play email; any address can be a Google account, so this only asks, never blocks */
