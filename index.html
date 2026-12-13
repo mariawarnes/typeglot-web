@@ -56,7 +56,7 @@ p{margin:0 0 14px;max-width:62ch}
 .btn.line:hover{background:rgba(255,255,255,.12)}
 a:focus-visible,button:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .onblue a:focus-visible,.onblue button:focus-visible{outline-color:#fff;box-shadow:0 0 0 6px #0b2a55}
-.meta{font-size:14px;margin:12px 0 0;opacity:.9}
+.meta{font-size:14px;margin:12px 0 0}
 
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:var(--hero);color:var(--on-hero);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-top:env(safe-area-inset-top,0px)}
@@ -81,7 +81,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .final .ctas{justify-content:center}
 @media(max-width:560px){.ctas .btn{min-width:14em}}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
-.facts li{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:15px}
+.facts li{background:rgba(0,0,0,.2);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:500}
 .stage{position:relative;height:clamp(400px,48vw,580px)}
 .stage .phone{position:absolute;bottom:-80px;left:50%;transform:translateX(-50%);width:clamp(240px,24vw,300px)}
 .say{position:absolute;z-index:3;background:#fff;color:#15181d;border-radius:18px;padding:10px 16px;font-weight:600;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.22);line-height:1.3}
@@ -108,6 +108,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .demo ol{padding-left:22px;margin:0 0 20px;color:var(--muted)}
 .demo ol li{margin-bottom:6px}
 @media(min-width:900px){.demo{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}}
+@media(max-width:899px){.demo>div:last-child{display:contents}.demo .eyebrow{order:1;justify-self:start;margin-bottom:-18px}.demo h2{order:2;margin-bottom:-20px}.demo .lede{order:3;margin:0}.demo .vcard{order:4}.demo ol{order:5}}
 
 /* how */
 .headrow{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start;justify-content:space-between}
@@ -118,6 +119,8 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .bar{border-radius:14px;padding:10px 14px;background:var(--key);margin-top:14px;font-size:16px;min-height:3.6em}
 .bar.out{background:light-dark(#d3e3fd,#1f3a63)}
 .bar .tk{display:block}
+.bar.sent{background:var(--blue);color:light-dark(#fff,#0f1115);margin-left:auto;width:fit-content;max-width:100%;border-radius:16px 16px 4px 16px}
+.bar.sent span{color:light-dark(rgba(255,255,255,.85),rgba(15,17,21,.75));text-align:right}
 .bar span{font-size:13px;color:var(--muted);display:block}
 
 /* features */
@@ -129,8 +132,11 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .pill{display:inline-flex;align-items:center;gap:6px;background:var(--key);border-radius:999px;padding:3px 4px;font-weight:700;font-size:15px;vertical-align:middle}
 .pill b{background:var(--blue);color:light-dark(#fff,#0f1115);border-radius:999px;padding:1px 10px;min-width:3.2em;text-align:center}
 .pill i{font-style:normal;color:var(--muted);padding:1px 8px 1px 0}
-.kb{margin-top:40px}
+.try{display:grid;gap:32px;margin-top:48px;align-items:start}
+@media(min-width:1000px){.try{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:48px}.try .game{position:sticky;top:96px}}
+.kb{margin-top:0}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+@media(max-width:700px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * max(5vw,16px));padding:2px max(5vw,16px) 6px;scroll-padding-inline:max(5vw,16px)}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none}}
 .tabs button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0f1115);font-weight:600}
 .kbview{background:var(--key);border-radius:22px;padding:clamp(10px,2vw,20px);max-width:760px}
@@ -138,24 +144,23 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .kbcap{margin:12px 0 0;color:var(--muted);font-size:16px}
 
 /* privacy */
-.priv{background:light-dark(#15181d,#05070a);color:#e6e8ec}
+.priv{background:light-dark(#15181d,#1a1f29);color:#e6e8ec}
 .priv h2{color:#fff}.priv .lede{color:#c2c8d0}.priv a{color:#a8c7fa}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:2px;margin-top:32px;border-radius:22px;overflow:hidden}
-.pgrid div{background:#20242b;padding:24px}
+.pgrid div{background:light-dark(#20242b,#262c38);padding:24px}
 .pgrid h3{color:#a8c7fa}
 .pgrid p{color:#d0d5dc;font-size:16px;margin:0}
 .fine{margin-top:28px;border-left:4px solid #a8c7fa;padding:4px 0 4px 18px;color:#d0d5dc;font-size:16px}
 .fine p{max-width:80ch}
 
 /* pricing */
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;margin-top:32px;align-items:stretch}
-.plan{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--card)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px 20px;margin-top:40px;align-items:stretch}
+.plan{position:relative;border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--card)}
 .plan.best{border:2px solid var(--blue);box-shadow:0 12px 30px -16px rgba(26,115,232,.5)}
 .plan .p{font-size:36px;font-weight:800;line-height:1.1;margin:8px 0 2px}
 .plan .p small{font-size:16px;font-weight:600;color:var(--muted)}
-.plan .tag{display:inline-block;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px;background:var(--blue);color:light-dark(#fff,#0f1115)}
+.plan .tag{position:absolute;top:-13px;left:22px;display:inline-block;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px;background:var(--blue);color:light-dark(#fff,#0f1115)}
 .plan p{color:var(--muted);font-size:16px;margin:8px 0 0}
-.plan.life .p{font-size:28px}
 .small{font-size:14px;color:var(--muted);margin-top:20px}
 
 /* waitlist */
@@ -200,6 +205,7 @@ ol.how p{margin:0;color:var(--muted)}
 
 /* faq */
 .faq>*{max-width:860px}
+@media(min-width:1000px){.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:64px}.faq>*{max-width:none}.faqhead{grid-column:1;grid-row:1/span 30;align-self:start;position:sticky;top:110px}.faq>details{grid-column:2}}
 details{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;font-weight:600;font-size:19px;padding:18px 40px 18px 0;list-style:none;position:relative}
 summary::-webkit-details-marker{display:none}
@@ -215,15 +221,13 @@ footer{background:light-dark(#0d2a52,#05070a);color:rgba(255,255,255,.88);font-s
 footer a{color:#fff}
 footer .links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:20px;font-weight:600}
 footer p{max-width:none}
+footer .ftop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.18)}
+footer .ftop .links{margin:0}
+.fbrand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.fbrand img{border-radius:9px}
+footer .credits{font-size:13px;color:rgba(255,255,255,.75)}
 
-/* sticky mobile bar */
-.stick{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:var(--hero);color:#fff;box-shadow:0 -6px 20px rgba(0,0,0,.18);transform:translateY(110%);transition:transform .25s}
-.stick.on{transform:none}
-.stick span{font-size:14px;line-height:1.3;flex:1}
-.stick .btn{min-height:44px;padding:0 18px;font-size:16px;flex:none}
-@media(max-width:899px){body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}}
-@media(min-width:900px){.stick{display:none}}
-@media(prefers-reduced-motion:reduce){.stick{transition:none}}
+
 
 /* ---- personality layer ---- */
 :root{--sun:#ffc94a}
@@ -258,7 +262,7 @@ details>p{background:var(--soft);border-radius:18px 18px 18px 6px;padding:12px 1
 .wl .opt input:checked+span::before{content:"";width:18px;height:18px;border-radius:50%;background:#1a73e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;flex:none}
 @media(prefers-reduced-motion:no-preference){.wl .opt input:checked+span::before{animation:pop .25s}}
 /* 2. spot-the-mistake game */
-.game{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.game{margin-top:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
 .game .gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 6px;font-size:14px;color:var(--muted)}
 .game .gh b{color:var(--ink);font-size:15px}
 .game .ex{display:flex;flex-wrap:wrap;gap:4px 6px;margin:8px 0 10px}
@@ -272,7 +276,8 @@ details>p{background:var(--soft);border-radius:18px 18px 18px 6px;padding:12px 1
 .game .why[hidden],.game .gbtn[hidden]{display:none}
 .game .gbtn{font:inherit;font-size:15px;font-weight:600;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--blue);color:light-dark(#fff,#0f1115);cursor:pointer;margin-right:8px}
 .game .gbtn.ghost{background:none;color:var(--blue);padding:0 6px}
-.game .gs{font-size:15px;margin:0;min-height:1.6em}
+.game .gs{font-size:15px;margin:8px 0 0}
+.game .gs:empty{display:none}
 @media(prefers-reduced-motion:no-preference){.game .w.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}.game .w.fixed{animation:pop .3s}}
 </style>
 </head>
@@ -318,7 +323,7 @@ details>p{background:var(--soft);border-radius:18px 18px 18px 6px;padding:12px 1
     </video>
   </div>
   <div>
-    <p class="eyebrow">Watch</p>
+    <p class="eyebrow">Demo</p>
     <h2>See it in 50 seconds.</h2>
     <p class="lede">A real chat, typed with Typeglot. The video has no sound.</p>
     <ol id="vidtxt">
@@ -342,25 +347,29 @@ details>p{background:var(--soft);border-radius:18px 18px 18px 6px;padding:12px 1
       <div class="bar" aria-hidden="true"><span class="tk" data-k="say" lang="es">¡Sí! Me encantaría ir</span><span>the bar above the keys</span></div></li>
     <li><h3>The message box gets your own language</h3><p>The message box receives the translation, live as you type.</p>
       <div class="bar out"><u>Yes! I would love to go</u><span>the message box</span></div></li>
-    <li><h3>Press ✓ and send as normal</h3><p>You practised; they read it in their language. Works best once you can write simple sentences (about A2).</p></li>
+    <li><h3>Press ✓ and send as normal</h3><p>You practised; they read it in their language. Works best once you can write simple sentences (about A2).</p>
+      <div class="bar sent" aria-hidden="true">Yes! I would love to go<span>sent ✓</span></div></li>
   </ol>
 </div></section>
 
 <section class="band" id="features"><div class="wrap">
   <p class="eyebrow">Features</p>
-  <h2>Mistakes explained. Two modes. A real keyboard for every language.</h2>
+  <h2>Built for practice, not just translation.</h2>
   <div class="feats">
     <div><h3>Mistakes, and why</h3><p>Red squiggles for spelling and missing accents, offline. In Spanish, Portuguese and Italian it also catches gender mistakes and explains the rule.</p>
-      <div class="game" id="game"><p class="eg">Example in Spanish</p><p class="ex" lang="es">Me encanta <span class="sqb">el</span> ciudad</p><p class="eg">“ciudad” is feminine: nouns ending in -dad always are. Tap to fix.</p></div></div>
+</div>
     <div><h3>Practice or direct</h3><p>Busy? Flip the toggle <span class="pill" aria-hidden="true"><b><span class="tk" data-k="code">ES</span></b><i>EN</i></span><span class="sr">between your learning language and your own</span> to type in your own language, and see how to say it in the one you're learning.</p></div>
     <div><h3>The usual comforts</h3><p>Accent-tolerant suggestions, autocorrect, swipe typing and sliding on the space bar to move the cursor. Light and dark. Each can be switched off.</p></div>
   </div>
+  <div class="try">
+  <div class="game" id="game"><p class="eg">Example in Spanish</p><p class="ex" lang="es">Me encanta <span class="sqb">el</span> ciudad</p><p class="eg">“ciudad” is feminine: nouns ending in -dad always are. Tap to fix.</p></div>
   <div class="kb">
     <div class="tabs" role="tablist" aria-label="Keyboard layouts" id="tabs"></div>
     <div class="kbview" role="tabpanel" id="kbpanel" aria-labelledby="tab-es">
       <img id="kbimg" src="img/keyboard-es.webp" alt="The Spanish keyboard layout in Typeglot" width="800" height="537" loading="lazy">
     </div>
     <p class="kbcap" id="kbcap">Spanish, with ñ on the home row. Long-press any key for accents.</p>
+  </div>
   </div>
 </div></section>
 
@@ -385,7 +394,7 @@ details>p{background:var(--soft);border-radius:18px 18px 18px 6px;padding:12px 1
   <h2>At launch: 7 days free, then pick a plan.</h2>
   <p class="lede">Use it in your real chats before you pay.</p>
   <div class="plans">
-    <div class="plan best"><span class="tag">Best value</span><h3 style="margin-top:12px">Yearly</h3><div class="p">$29.99 <small>a year</small></div><p>About $2.50 a month. Starts with 7 days free.</p></div>
+    <div class="plan best"><span class="tag">Best value</span><h3>Yearly</h3><div class="p">$29.99 <small>a year</small></div><p>About $2.50 a month. Starts with 7 days free.</p></div>
     <div class="plan"><h3>Monthly</h3><div class="p">$4.99 <small>a month</small></div><p>For a trip or a busy season.</p></div>
     <div class="plan life"><h3>Lifetime</h3><div class="p">$49.99 <small>once</small></div><p>Pay once, keep it.</p></div>
   </div>
@@ -430,8 +439,8 @@ details>p{background:var(--soft);border-radius:18px 18px 18px 6px;padding:12px 1
 </div></section>
 
 <section class="band" id="faq"><div class="wrap faq">
-  <p class="eyebrow">FAQ</p>
-  <h2>Questions</h2>
+  <div class="faqhead"><p class="eyebrow">FAQ</p>
+  <h2>Questions</h2></div>
   <details><summary>When can I get it?</summary><p>Typeglot is getting ready for Google Play, and there's no date yet. <a href="#waitlist" data-p="android">Join the Android waitlist</a> to help test it early and hear on launch day.</p></details>
   <details><summary>Is there an iPhone version?</summary><p>Not yet. <a href="#waitlist" data-p="iphone">Join the iPhone waitlist</a> and you'll be the first to know when it happens.</p></details>
   <details><summary>Why does Android warn me when I turn the keyboard on?</summary><p>Android shows the same warning for every keyboard that isn't built in: that it could collect what you type. Typeglot translates on your phone, has no analytics, and doesn't send your typing anywhere unless you turn on the online grammar check.</p></details>
@@ -453,12 +462,12 @@ details>p{background:var(--soft);border-radius:18px 18px 18px 6px;padding:12px 1
 </main>
 
 <footer class="band onblue"><div class="wrap">
-  <div class="links"><a href="/privacy">Privacy</a></div>
-  <p>Typeglot is made by an independent developer.</p>
-  <p>Translation by Google ML Kit on-device translation. Word lists from FrequencyWords by Hermit Dave (OpenSubtitles, CC BY-SA 4.0). Japanese dictionary SKK-JISYO.M (GPL-2.0-or-later). Layouts partly based on the Android Open Source Project's LatinIME (Apache 2.0). Optional grammar check by LanguageTool. Screenshots and video show the real keyboard in a made-up chat app.</p>
+  <div class="ftop"><a class="fbrand" href="#top"><img src="img/icon-192.png" alt="" width="32" height="32" loading="lazy">Typeglot</a>
+  <div class="links"><a href="/privacy">Privacy</a><a href="mailto:hello@typeglot.app">hello@typeglot.app</a></div></div>
+  <p>© 2026 Typeglot. Made by an independent developer.</p>
+  <p class="credits">Translation by Google ML Kit on-device translation. Word lists from FrequencyWords by Hermit Dave (OpenSubtitles, CC BY-SA 4.0). Japanese dictionary SKK-JISYO.M (GPL-2.0-or-later). Layouts partly based on the Android Open Source Project's LatinIME (Apache 2.0). Optional grammar check by LanguageTool. Screenshots and video show the real keyboard in a made-up chat app.</p>
 </div></footer>
 
-<div class="stick onblue" id="stick" aria-hidden="true"><span>Coming to Google Play</span><a class="btn white" href="#waitlist" tabindex="-1">Join the waitlist</a></div>
 
 <script>
 {
@@ -479,6 +488,7 @@ function pick(i,focus){
   img.src=`img/keyboard-${c}.webp`;img.alt=`The ${names[c]} keyboard layout in Typeglot`;
   cap.textContent=t+" Long-press any key for accents.";panel.setAttribute("aria-labelledby",`tab-${c}`);
   if(focus)btns[i].focus();
+  const b=btns[i];if(tabs.scrollWidth>tabs.clientWidth){const l=b.offsetLeft-tabs.offsetLeft,r=l+b.offsetWidth;if(l<tabs.scrollLeft+16||r>tabs.scrollLeft+tabs.clientWidth-16)tabs.scrollTo({left:l-24,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
 }
 btns.forEach((b,i)=>b.addEventListener("click",()=>{auto=false;pick(i)}));
 tabs.addEventListener("focusin",()=>{auto=false});
@@ -548,12 +558,7 @@ function setPaused(p){
 setPaused(paused);
 pb.addEventListener("click",()=>setPaused(!paused));
 
-/* sticky waitlist bar on phones: after the hero, hidden at the waitlist section */
-const stick=document.getElementById("stick"),hero=document.getElementById("top"),dl=document.getElementById("waitlist");
-let pastHero=false,atDl=false;
-const upd=()=>stick.classList.toggle("on",pastHero&&!atDl);
-new IntersectionObserver(([e])=>{pastHero=!e.isIntersecting;upd()}).observe(hero);
-new IntersectionObserver(([e])=>{atDl=e.isIntersecting;upd()}).observe(dl);
+
 
 /* waitlist: buttons pick the phone, the form signs up without leaving the page */
 const wl=document.getElementById("wl"),em=document.getElementById("wl-email"),hint=document.getElementById("wl-hint-p"),done=document.getElementById("wl-done");
