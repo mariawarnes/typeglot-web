@@ -625,7 +625,7 @@ setInterval(()=>{
   ti=(ti+1)%T.length;
   tks.forEach(el=>setTk(el,T[ti]));
   if(auto&&seen.has(tabs)){const i=kb.findIndex(([c])=>c===T[ti].c);if(i>=0)pick(i)}
-},5000);
+},3500);
 
 /* demo video: plays muted only while on screen and not paused */
 const vid=document.getElementById("vid");
