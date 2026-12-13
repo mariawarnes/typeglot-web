@@ -99,9 +99,9 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .say.b{right:-7%;top:36%;border-bottom-right-radius:4px}
 .paused .say{display:block}
 @media(prefers-reduced-motion:no-preference){.paused .say{animation:sayIn .3s ease-out both}.paused .say.b{animation-delay:.12s}@keyframes sayIn{from{opacity:0;transform:translateY(8px)}}}
-.hpause{position:absolute;right:-56px;bottom:24px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.28);color:#fff;display:grid;place-items:center;cursor:pointer}
-.hpause:hover{background:rgba(0,0,0,.4)}
-@media(max-width:420px){.hpause{right:-18px;top:20px;bottom:auto;background:#0d2a52}.hpause:hover{background:#15171b}}
+.hpause{position:absolute;right:-56px;bottom:24px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.28);background:light-dark(rgba(0,0,0,.28),rgba(255,255,255,.14));box-shadow:inset 0 0 0 1.5px light-dark(transparent,rgba(255,255,255,.75));color:#fff;display:grid;place-items:center;cursor:pointer}
+.hpause:hover{background:rgba(0,0,0,.4);background:light-dark(rgba(0,0,0,.4),rgba(255,255,255,.26))}
+@media(max-width:420px){.hpause{right:-18px;top:20px;bottom:auto;background:#0d2a52;background:light-dark(#0d2a52,#8ab4f8);color:light-dark(#fff,#0f1115);box-shadow:none}.hpause:hover{background:#15171b;background:light-dark(#15171b,#aecbfa)}}
 .hpause svg{width:14px;height:14px;fill:currentColor}
 
 /* cycling words */
@@ -340,7 +340,7 @@ details>p{background:var(--soft);border-radius:18px 18px 18px 6px;padding:12px 1
 </div></nav>
 
 <header class="band hero onblue" id="top">
-<div class="hellos" aria-hidden="true"><span class="d" lang="es" style="left:4%;top:5%;font-size:34px">Hola</span><span class="d" lang="ja" style="left:62%;top:4%;font-size:30px">こんにちは</span><span class="d" lang="ru" style="left:90%;top:30%;font-size:28px">Привет</span><span class="d" lang="ar" style="left:50%;top:24%;font-size:40px">مرحبا</span><span lang="el" style="left:6%;top:90%;font-size:30px">Γειά</span><span lang="ko" style="left:90%;top:70%;font-size:36px">안녕</span><span class="d" lang="it" style="left:94%;top:6%;font-size:24px">Ciao</span><span lang="hi" style="left:86%;top:90%;font-size:30px">नमस्ते</span><span class="d" lang="fr" style="left:90%;top:50%;font-size:26px">Bonjour</span><span class="d" lang="he" style="left:40%;top:93%;font-size:28px">שלום</span></div>
+<div class="hellos" aria-hidden="true"><span class="d" lang="es" style="left:4%;top:5%;font-size:34px">Hola</span><span class="d" lang="ja" style="left:62%;top:4%;font-size:30px">こんにちは</span><span class="d" lang="ru" style="left:90%;top:30%;font-size:28px">Привет</span><span class="d" lang="ar" style="left:50%;top:24%;font-size:40px">مرحبا</span><span lang="el" style="left:6%;top:90%;font-size:30px">Γειά</span><span lang="ko" style="left:90%;top:70%;font-size:36px">안녕</span><span class="d" lang="it" style="left:94%;top:6%;font-size:24px">Ciao</span><span lang="hi" style="left:22%;top:93%;font-size:30px">नमस्ते</span><span class="d" lang="fr" style="left:90%;top:50%;font-size:26px">Bonjour</span><span class="d" lang="he" style="left:40%;top:93%;font-size:28px">שלום</span></div>
 <div class="wrap">
   <div class="copy">
     <h1>Message your English friends in <span class="hl" aria-hidden="true"><span class="tk" data-k="name" data-fit>Spanish</span>.</span><span class="sr">the language you're learning.</span></h1>
