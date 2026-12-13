@@ -224,6 +224,56 @@ footer p{max-width:none}
 @media(max-width:899px){body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}}
 @media(min-width:900px){.stick{display:none}}
 @media(prefers-reduced-motion:reduce){.stick{transition:none}}
+
+/* ---- personality layer ---- */
+:root{--sun:#ffc94a}
+/* 4. warm accent: hand-drawn underline */
+.hl{position:relative;white-space:nowrap;z-index:0}
+.hl::after{content:"";position:absolute;left:-2%;right:-2%;bottom:-.08em;height:.32em;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C 40 5, 90 4, 130 9 S 185 15, 197 7' fill='none' stroke='%23ffc94a' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+@media(prefers-reduced-motion:no-preference){.hl::after{animation:draw .9s .3s cubic-bezier(.6,0,.2,1) both}@keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}}
+/* 5. speech-bubble labels */
+.eyebrow{display:inline-block;margin:0 0 14px;padding:5px 14px;border-radius:14px 14px 14px 4px;background:light-dark(#d3e3fd,#1f3a63);color:light-dark(#0b3f91,#d3e3fd);font-size:14px;font-weight:700;letter-spacing:.01em}
+.priv .eyebrow{background:#2a3446;color:#d3e3fd}
+details>p{background:var(--soft);border-radius:18px 18px 18px 6px;padding:12px 18px;margin:0 0 18px;max-width:62ch}
+/* 3. hellos */
+.hero,.final{position:relative;isolation:isolate}
+.hero>.wrap,.final>.wrap{position:relative;z-index:1}
+.hellos{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.hellos span{position:absolute;color:#fff;opacity:.13;font-weight:800;white-space:nowrap;line-height:1}
+@media(prefers-reduced-motion:no-preference){.hellos span{animation:drift 9s ease-in-out infinite alternate}.hellos span:nth-child(2n){animation-duration:12s;animation-direction:alternate-reverse}.hellos span:nth-child(3n){animation-duration:15s}
+@keyframes drift{from{transform:translateY(-8px) rotate(-2deg)}to{transform:translateY(8px) rotate(2deg)}}}
+@media(max-width:899px){.hellos .d{display:none}}
+.hellos span{transform-origin:center}
+.paused .hellos span,.paused .hl::after{animation-play-state:paused}
+/* 6. small touches */
+@media(prefers-reduced-motion:no-preference){
+.btn{transition:transform .15s,box-shadow .15s,background-color .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.tabs button[aria-selected=true]{animation:pop .25s}
+@keyframes pop{50%{transform:scale(1.08)}}
+.kbview img.in{animation:kbIn .3s ease-out}
+@keyframes kbIn{from{opacity:.3}}
+}
+.wl .opt input:checked+span::before{content:"";width:18px;height:18px;border-radius:50%;background:#1a73e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;flex:none}
+@media(prefers-reduced-motion:no-preference){.wl .opt input:checked+span::before{animation:pop .25s}}
+/* 2. spot-the-mistake game */
+.game{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.game .gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 6px;font-size:14px;color:var(--muted)}
+.game .gh b{color:var(--ink);font-size:15px}
+.game .ex{display:flex;flex-wrap:wrap;gap:4px 6px;margin:8px 0 10px}
+.game .w{font:inherit;font-size:24px;font-weight:600;color:var(--ink);background:none;border:0;border-radius:8px;padding:2px 4px;margin:0;cursor:pointer;text-underline-offset:6px}
+.game .w:hover{background:var(--soft)}
+.game .w.no{color:var(--muted)}
+.game .w.hit-g{text-decoration:underline wavy var(--blue);text-decoration-thickness:2px}
+.game .w.hit-s{text-decoration:underline wavy var(--red);text-decoration-thickness:2px}
+.game .w.fixed{background:var(--sun);color:#3d2c00;text-decoration:none}
+.game .why{background:var(--soft);border-radius:16px 16px 16px 5px;padding:10px 14px;margin:0 0 10px;font-size:16px}
+.game .why[hidden],.game .gbtn[hidden]{display:none}
+.game .gbtn{font:inherit;font-size:15px;font-weight:600;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--blue);color:light-dark(#fff,#0f1115);cursor:pointer;margin-right:8px}
+.game .gbtn.ghost{background:none;color:var(--blue);padding:0 6px}
+.game .gs{font-size:15px;margin:0;min-height:1.6em}
+@media(prefers-reduced-motion:no-preference){.game .w.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}.game .w.fixed{animation:pop .3s}}
 </style>
 </head>
 <body>
@@ -234,9 +284,11 @@ footer p{max-width:none}
   <a class="btn white" href="#waitlist">Join the waitlist</a>
 </div></nav>
 
-<header class="band hero onblue" id="top"><div class="wrap">
+<header class="band hero onblue" id="top">
+<div class="hellos" aria-hidden="true"><span class="d" lang="es" style="left:4%;top:5%;font-size:34px">Hola</span><span class="d" lang="ja" style="left:62%;top:4%;font-size:30px">こんにちは</span><span class="d" lang="ru" style="left:90%;top:30%;font-size:28px">Привет</span><span class="d" lang="ar" style="left:50%;top:24%;font-size:40px">مرحبا</span><span lang="el" style="left:6%;top:90%;font-size:30px">Γειά</span><span lang="ko" style="left:90%;top:70%;font-size:36px">안녕</span><span class="d" lang="it" style="left:94%;top:6%;font-size:24px">Ciao</span><span lang="hi" style="left:86%;top:90%;font-size:30px">नमस्ते</span><span class="d" lang="fr" style="left:90%;top:50%;font-size:26px">Bonjour</span><span class="d" lang="he" style="left:40%;top:93%;font-size:28px">שלום</span></div>
+<div class="wrap">
   <div class="copy">
-    <h1>Every message is practice.</h1>
+    <h1>Every message is <span class="hl">practice.</span></h1>
     <p class="lede">Typeglot is a translator keyboard for Android. Type in the language you're learning; the person you're chatting with reads yours.</p>
     <div class="ctas">
       <a class="btn white" href="#waitlist" data-p="android">Join the Android waitlist</a>
@@ -266,6 +318,7 @@ footer p{max-width:none}
     </video>
   </div>
   <div>
+    <p class="eyebrow">Watch</p>
     <h2>See it in 50 seconds.</h2>
     <p class="lede">A real chat, typed with Typeglot. The video has no sound.</p>
     <ol id="vidtxt">
@@ -278,6 +331,7 @@ footer p{max-width:none}
 </div></section>
 
 <section class="band soft" id="how"><div class="wrap">
+  <p class="eyebrow">How it works</p>
   <div class="headrow">
     <h2>Type in <span class="tk" data-k="name" aria-hidden="true">Spanish</span><span class="sr">the language you're learning.</span><br>They read yours.</h2>
     <button class="pause" id="pause" type="button" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg><span>Pause animations</span></button>
@@ -293,10 +347,11 @@ footer p{max-width:none}
 </div></section>
 
 <section class="band" id="features"><div class="wrap">
+  <p class="eyebrow">Features</p>
   <h2>Mistakes explained. Two modes. A real keyboard for every language.</h2>
   <div class="feats">
     <div><h3>Mistakes, and why</h3><p>Red squiggles for spelling and missing accents, offline. In Spanish, Portuguese and Italian it also catches gender mistakes and explains the rule.</p>
-      <p class="eg">Example in Spanish</p><p class="ex" lang="es">Este es <span class="sqb">el</span> <span class="sq">cuidad</span></p><p class="eg">“ciudad” is feminine: nouns ending in -dad always are. Tap to fix.</p></div>
+      <div class="game" id="game"><p class="eg">Example in Spanish</p><p class="ex" lang="es">Me encanta <span class="sqb">el</span> ciudad</p><p class="eg">“ciudad” is feminine: nouns ending in -dad always are. Tap to fix.</p></div></div>
     <div><h3>Practice or direct</h3><p>Busy? Flip the toggle <span class="pill" aria-hidden="true"><b><span class="tk" data-k="code">ES</span></b><i>EN</i></span><span class="sr">between your learning language and your own</span> to type in your own language, and see how to say it in the one you're learning.</p></div>
     <div><h3>The usual comforts</h3><p>Accent-tolerant suggestions, autocorrect, swipe typing and sliding on the space bar to move the cursor. Light and dark. Each can be switched off.</p></div>
   </div>
@@ -310,6 +365,7 @@ footer p{max-width:none}
 </div></section>
 
 <section class="band priv" id="privacy"><div class="wrap">
+  <p class="eyebrow">Privacy</p>
   <h2>Private by design.</h2>
   <p class="lede">Translation runs on your phone, so what you type isn't sent to a server to be translated.</p>
   <div class="pgrid">
@@ -325,6 +381,7 @@ footer p{max-width:none}
 </div></section>
 
 <section class="band" id="pricing"><div class="wrap">
+  <p class="eyebrow">Pricing</p>
   <h2>At launch: 7 days free, then pick a plan.</h2>
   <p class="lede">Use it in your real chats before you pay.</p>
   <div class="plans">
@@ -373,6 +430,7 @@ footer p{max-width:none}
 </div></section>
 
 <section class="band" id="faq"><div class="wrap faq">
+  <p class="eyebrow">FAQ</p>
   <h2>Questions</h2>
   <details><summary>When can I get it?</summary><p>Typeglot is getting ready for Google Play, and there's no date yet. <a href="#waitlist" data-p="android">Join the Android waitlist</a> to help test it early and hear on launch day.</p></details>
   <details><summary>Is there an iPhone version?</summary><p>Not yet. <a href="#waitlist" data-p="iphone">Join the iPhone waitlist</a> and you'll be the first to know when it happens.</p></details>
@@ -385,8 +443,10 @@ footer p{max-width:none}
   <details><summary>Which languages are there?</summary><ul class="langs" id="langs"></ul><p>Any pair of these. Suggestions, autocorrect and swipe need a word list and aren't in every language. The app's own screens are in English, Spanish, French, German, Italian and Portuguese.</p></details>
 </div></section>
 
-<section class="band final onblue"><div class="wrap">
-  <h2>Every message is practice.</h2>
+<section class="band final onblue">
+<div class="hellos" aria-hidden="true"><span class="d" lang="pt" style="left:6%;top:22%;font-size:32px">Olá</span><span class="d" lang="de" style="left:84%;top:16%;font-size:30px">Hallo</span><span class="d" lang="zh" style="left:8%;top:84%;font-size:34px">你好</span><span class="d" lang="tr" style="left:74%;top:80%;font-size:26px">Merhaba</span><span lang="th" style="left:46%;top:6%;font-size:28px">สวัสดี</span><span class="d" lang="ka" style="left:86%;top:56%;font-size:22px">გამარჯობა</span></div>
+<div class="wrap">
+  <h2>Every message is <span class="hl">practice.</span></h2>
   <p class="lede" style="color:rgba(255,255,255,.92)">Coming to Google Play. Join the waitlist to try it first.</p>
   <div class="ctas"><a class="btn white" href="#waitlist" data-p="android">Join the Android waitlist</a><a class="btn line" href="#waitlist" data-p="iphone">Join the iPhone waitlist</a></div>
 </div></section>
@@ -415,6 +475,7 @@ let auto=true;
 function pick(i,focus){
   const [c,,t]=kb[i];
   btns.forEach((b,j)=>{b.setAttribute("aria-selected",j===i);b.tabIndex=j===i?0:-1});
+  if(!img.src.endsWith(`keyboard-${c}.webp`)){img.classList.remove("in");void img.offsetWidth;img.classList.add("in")}
   img.src=`img/keyboard-${c}.webp`;img.alt=`The ${names[c]} keyboard layout in Typeglot`;
   cap.textContent=t+" Long-press any key for accents.";panel.setAttribute("aria-labelledby",`tab-${c}`);
   if(focus)btns[i].focus();
@@ -478,7 +539,7 @@ vio.observe(vid);
 /* one pause control for everything that moves */
 const pb=document.getElementById("pause");
 function setPaused(p){
-  paused=p;pb.setAttribute("aria-pressed",p);
+  paused=p;pb.setAttribute("aria-pressed",p);document.documentElement.classList.toggle("paused",p);
   pb.querySelector("span").textContent=p?"Play animations":"Pause animations";
   pb.querySelector("svg").innerHTML=p?'<path d="M3 1l10 6-10 6z"/>':'<rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/>';
   if(p&&!vid.paused){vid.dataset.auto="1";vid.pause()}
@@ -517,10 +578,55 @@ wl.addEventListener("submit",async e=>{
   try{
     await fetch(wl.action,{method:"POST",body:new FormData(wl),mode:"no-cors"});
     wl.classList.add("sent");
-    done.textContent=`Nearly done. I've sent an email to ${em.value}: tap the link in it to confirm.`;
+    done.textContent=`Almost in! I've sent an email to ${em.value}. Tap the link in it to confirm.`;
     done.focus();
   }catch{wl.submit()}
 });
+
+/* spot-the-mistake game: real kinds of mistakes the app flags */
+{
+const G=[
+  {c:"es",n:"Spanish",w:["Me","encanta","el","ciudad"],bad:2,fix:"la",k:"g",why:"“ciudad” is feminine: nouns ending in -dad always are. So it's “la ciudad”."},
+  {c:"it",n:"Italian",w:["Ho","letto","una","libro"],bad:2,fix:"un",k:"g",why:"“libro” is masculine, like most nouns ending in -o. So it's “un libro”."},
+  {c:"fr",n:"French",w:["C'est","tres","bien"],bad:1,fix:"très",k:"s",why:"Missing accent: it's “très”."}
+];
+const box=document.getElementById("game");let r=0,state;
+const esc=t=>t.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+function render(focus){
+  const g=G[r];state="find";
+  box.innerHTML=`<div class="gh"><b>Try it: spot the mistake</b><span>${r+1} of ${G.length} · ${g.n}</span></div>
+<p class="ex" lang="${g.c}">${g.w.map((w,i)=>`<button type="button" class="w" data-i="${i}">${esc(w)}</button>`).join("")}</p>
+<p class="why" hidden></p>
+<p style="margin:0"><button type="button" class="gbtn" data-a="fix" hidden>Fix it</button><button type="button" class="gbtn" data-a="next" hidden></button><button type="button" class="gbtn ghost" data-a="show">Show me</button></p>
+<p class="gs" role="status"></p>`;
+  if(focus)box.querySelector(".w").focus();
+}
+const $=q=>box.querySelector(q),say=t=>$(".gs").textContent=t;
+function found(){
+  const g=G[r],b=$(`.w[data-i="${g.bad}"]`);state="found";
+  b.classList.add(g.k==="g"?"hit-g":"hit-s");
+  const why=$(".why");why.textContent=g.why;why.hidden=false;
+  $('[data-a="show"]').hidden=true;const f=$('[data-a="fix"]');f.hidden=false;f.focus();
+  say(g.k==="g"?"Found it! That's a gender mistake.":"Found it! That's a missing accent.");
+}
+box.addEventListener("click",e=>{
+  const w=e.target.closest(".w"),a=e.target.closest("[data-a]");
+  if(w&&state==="find"){
+    if(+w.dataset.i===G[r].bad)return found();
+    w.classList.remove("shake");void w.offsetWidth;w.classList.add("shake","no");say("Not that one. Try another word.");
+  }
+  if(!a)return;
+  if(a.dataset.a==="show")found();
+  if(a.dataset.a==="fix"){
+    const g=G[r],b=$(`.w[data-i="${g.bad}"]`);state="fixed";
+    b.textContent=g.fix;b.className="w fixed";a.hidden=true;
+    const n=$('[data-a="next"]');n.textContent=r<G.length-1?`Next: ${G[r+1].n}`:"Play again";n.hidden=false;n.focus();
+    say("Fixed. Typeglot does this as you type.");
+  }
+  if(a.dataset.a==="next"){r=(r+1)%G.length;render(true)}
+});
+render(false);
+}
 
 /* languages */
 const langs="Afrikaans, Albanian, Arabic, Belarusian, Bengali, Bulgarian, Catalan, Chinese (Simplified), Croatian, Czech, Danish, Dutch, English, Esperanto, Estonian, Finnish, French, Galician, Georgian, German, Greek, Gujarati, Haitian Creole, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Irish, Italian, Japanese, Kannada, Korean, Latvian, Lithuanian, Macedonian, Malay, Maltese, Marathi, Norwegian, Persian, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swahili, Swedish, Tagalog, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu, Vietnamese, Welsh".split(", ");

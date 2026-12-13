@@ -17,11 +17,16 @@ h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 12px}
 p{margin:0 auto 24px;max-width:30em}
 a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#fff;color:#1a5fc4;font-weight:600;text-decoration:none}
 a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.bub{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 22px;padding:0;list-style:none;max-width:30em}
+.bub li{background:#fff;color:#1a5fc4;font-weight:700;font-size:16px;padding:5px 14px;border-radius:16px 16px 16px 4px}
+.bub li:nth-child(2n){border-radius:16px 16px 4px 16px}
+@media(prefers-reduced-motion:no-preference){.bub li{animation:bin .35s cubic-bezier(.2,.9,.3,1.3) both}.bub li:nth-child(2){animation-delay:.08s}.bub li:nth-child(3){animation-delay:.16s}.bub li:nth-child(4){animation-delay:.24s}.bub li:nth-child(5){animation-delay:.32s}@keyframes bin{from{opacity:0;transform:scale(.6) translateY(8px)}}}
 </style>
 </head>
 <body>
 <main>
   <img src="/img/icon-192.png" alt="">
+  <ul class="bub" aria-hidden="true"><li lang="es">¡Genial!</li><li lang="fr">Génial !</li><li lang="de">Super!</li><li lang="ja">最高！</li><li lang="ru">Отлично!</li></ul>
   <h1>You're on the list.</h1>
   <p>Thanks for confirming. Android: I'll email you when Google Play testing opens, and on launch day. iPhone: you'll be the first to know when the iPhone version is on the way. You can unsubscribe from any email.</p>
   <a href="/">Back to Typeglot</a>
